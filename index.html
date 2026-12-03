@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Êtes-vous prêts pour les EDS ?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800;900&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE  : un correcteur de bac aigri qui annote ta copie au stylo rouge, satirique mais exact sur le fond.
+   IDEA   : la copie double d'examen, grands carreaux Seyès, marge rouge, tampons et annotations manuscrites.
+   PICTURE: le correcteur dessiné (lunettes, sourcils mobiles) qui réagit à chaque réponse + la jauge de préparation.
+   COLOUR : papier blanc, encre bleu nuit, rouge correcteur en accent, vert validation rare ; nuit = papier ardoise.
+   TYPE   : Archivo (titres, interface) + Caveat (annotations du correcteur). LAYOUT : correcteur en colonne, copie à droite ; empilé sous 760px. */
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf7,#16171d);--paper:light-dark(#ffffff,#1d1f27);--ink:light-dark(#18203a,#e9ebf3);--soft:light-dark(#5b6280,#a2a8bf);--line:light-dark(rgba(60,100,200,.16),rgba(120,150,230,.14));--red:light-dark(#d01c1c,#ff5d52);--green:light-dark(#0f7a52,#4fd39a);--amber:light-dark(#b25d00,#ffb454);--blue:light-dark(#1f3fbf,#8aa2ff);--card:light-dark(#fff,#22252f);--edge:light-dark(#d9dbe6,#363a49)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;
+background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,transparent 0 calc(max(4vw,18px) - 1px),color-mix(in srgb,var(--red) 45%,transparent) calc(max(4vw,18px) - 1px) max(4vw,18px),transparent max(4vw,18px));background-size:100% 32px,100% 100%;background-attachment:local}
+.hand{font-family:Caveat,"Comic Sans MS",cursive}
+button{font:inherit;color:inherit}
+.btn{min-height:44px;padding:10px 20px;border:2px solid var(--ink);background:var(--ink);color:var(--paper);border-radius:10px;font-weight:800;cursor:pointer;transition:transform .12s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.35;cursor:not-allowed;transform:none}
+.btn.big{font-size:18px;padding:12px 26px}.btn.ghost{background:transparent;color:var(--ink)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.home{max-width:1180px;margin:0 auto;padding:clamp(24px,4vw,56px) max(6vw,28px);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.home h1{font-size:clamp(38px,6.4vw,76px);line-height:1;margin:0 0 6px;font-weight:900;letter-spacing:-.02em;text-wrap:balance}
+.home h1 em{font-style:normal;color:var(--red);font-family:Caveat,cursive;font-size:1.15em;display:inline-block;transform:rotate(-3deg)}
+.sub{font-size:18px;color:var(--soft);max-width:38ch}
+.note{font-family:Caveat,cursive;color:var(--red);font-size:26px;line-height:1.15;transform:rotate(-1.5deg);margin:18px 0;max-width:22ch}
+.rules{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:8px}
+.rules li{display:flex;gap:10px;align-items:baseline}.rules b{color:var(--red);font-size:14px;min-width:24px}
+form.hf{background:var(--card);border:1px solid var(--edge);border-radius:16px;padding:22px;box-shadow:0 14px 40px -24px rgba(20,30,70,.45);display:grid;gap:16px}
+.hf label.f{display:grid;gap:6px;font-weight:600}
+.hf input[type=text]{font-size:16px;min-height:44px;padding:8px 12px;border:2px solid var(--edge);border-radius:10px;background:var(--paper);color:var(--ink)}
+fieldset{border:0;padding:0;margin:0;display:grid;gap:8px}legend{font-weight:600;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative}.chips input{position:absolute;opacity:0}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:2px solid var(--edge);border-radius:999px;cursor:pointer;font-weight:600}
+.chips input:checked+span{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.chips input:focus-visible+span{outline:3px solid var(--blue)}
+input[type=range]{width:100%;accent-color:var(--red);min-height:32px}
+.confrow{display:flex;justify-content:space-between;align-items:baseline}.confrow b{font-size:22px}
+#confc{font-family:Caveat,cursive;color:var(--red);font-size:22px;min-height:1.2em}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:8px;border:1px dashed var(--edge);border-radius:10px;cursor:pointer;font-size:14px}
+.pick input{width:20px;height:20px;margin-top:2px;accent-color:var(--red);flex:none}.pick b{display:block;font-size:15px}
+#carte:not([hidden]){display:grid;gap:6px}
+#herr{color:var(--red);font-weight:600;margin:0;min-height:1em}
+@media(max-width:760px){.home{grid-template-columns:1fr}}
+</style>
+<section class="screen" id="home">
+ <div class="home">
+  <div>
+   <h1>Êtes-vous prêts pour les <em>EDS&nbsp;?</em></h1>
+   <p class="sub">Terminale STMG · MSGN, mercatique et économie. Un test complet, chronométré, corrigé, et commenté par un correcteur qui n'a pas pris son café.</p>
+   <p class="note">« Je ne note pas sévèrement. Je note honnêtement. Pour toi, c'est pire. »</p>
+   <ul class="rules">
+    <li><b>9</b><span>épreuves aux mécaniques différentes : QCM chrono, duel de 45 secondes, vrai/faux avec mise, calculs, interprétation, associations, tris, copie à corriger, méthode QNAC et ARC.</span></li>
+    <li><b>≈ 75</b><span>questions par partie, 35 à 45 minutes. Tirées au sort dans une banque de plus de 300 éléments : jamais deux fois la même partie.</span></li>
+    <li><b>16</b><span>chapitres et modules couverts : MSGN ch. 1 à 7, modules A1 à A5, économie ch. 1 à 4.</span></li>
+    <li><b>1</b><span>plan de révision prioritaire à la fin, chapitre par chapitre, jusqu'au jour J.</span></li>
+   </ul>
+  </div>
+  <form class="hf" id="hform">
+   <label class="f">Ton prénom (pour que le correcteur sache à qui s'adresser)<input type="text" id="pname" maxlength="30" autocomplete="given-name" placeholder="Ex. Inès"></label>
+   <fieldset><legend>Sur quoi veux-tu être humilié ?</legend><div class="chips">
+    <label><input type="radio" name="subj" value="all" checked><span>Tout</span></label>
+    <label><input type="radio" name="subj" value="msgn"><span>MSGN et mercatique</span></label>
+    <label><input type="radio" name="subj" value="eco"><span>Économie</span></label></div></fieldset>
+   <fieldset><legend>Format</legend><div class="chips">
+    <label><input type="radio" name="mode" value="full" checked><span>Parcours complet (9 épreuves)</span></label>
+    <label><input type="radio" name="mode" value="carte"><span>À la carte</span></label></div>
+    <div id="carte" hidden></div></fieldset>
+   <div><div class="confrow"><label for="conf"><b style="font-size:16px">Tu te sens prêt à combien ?</b></label><b id="confv">70 %</b></div>
+    <input type="range" id="conf" min="0" max="100" value="70"><p id="confc"></p></div>
+   <p id="herr"></p>
+   <button class="btn big">Entrer dans la salle d'examen</button>
+  </form>
+ </div>
+</section>
+
+<style>
+.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--edge)}
+.topin{max-width:1240px;margin:0 auto;padding:10px max(4vw,16px);display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.topin h2{margin:0;font-size:18px;font-weight:900}#rstep{color:var(--soft);font-size:14px}
+.g{flex:1 1 220px;display:flex;align-items:center;gap:10px;font-size:13px;color:var(--soft)}
+.g i{flex:1;height:12px;border-radius:99px;background:var(--edge);overflow:hidden}
+#gfill{display:block;height:100%;width:0;background:var(--green);transition:width .5s}
+#gfill[data-lvl=bad]{background:var(--red)}#gfill[data-lvl=mid]{background:var(--amber)}
+#gval{font-weight:800;color:var(--ink);min-width:44px;text-align:right}
+.tb{min-height:44px;padding:6px 12px;border:1px solid var(--edge);border-radius:10px;background:var(--card);cursor:pointer;font-size:14px}
+@media(max-width:600px){.topin{gap:6px 8px}.topin>div:first-child{flex:1 1 auto}.g{order:3;flex-basis:100%}.tb{padding:4px 10px;font-size:13px}}
+.arena{max-width:1240px;margin:0 auto;padding:clamp(16px,3vw,36px) max(4vw,16px) 60px;display:grid;grid-template-columns:240px minmax(0,1fr);gap:clamp(16px,3vw,36px);align-items:start}
+.profbox{position:sticky;top:84px;display:grid;gap:10px;justify-items:center}
+#prof{width:190px;height:190px}
+#prof[data-mood=angry]{animation:shake .4s}#prof[data-mood=happy],#prof[data-mood=smug]{animation:bob .6s}
+@keyframes shake{25%{transform:translateX(-5px) rotate(-2deg)}75%{transform:translateX(5px) rotate(2deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.pname{font-weight:900;font-size:14px;letter-spacing:.02em}
+#bubble{position:relative;background:var(--card);border:2px solid var(--red);border-radius:14px;padding:12px 14px;font-family:Caveat,cursive;font-size:23px;line-height:1.15;color:var(--red);width:100%}
+#bubble::before{content:"";position:absolute;top:-11px;left:50%;margin-left:-10px;border:10px solid transparent;border-top:0;border-bottom-color:var(--red)}
+#bubble.pop{animation:pop .35s}@keyframes pop{0%{transform:scale(.85);opacity:.3}100%{transform:none;opacity:1}}
+@media(max-width:760px){.arena{grid-template-columns:1fr}.profbox{position:static;grid-template-columns:96px 1fr;align-items:center;justify-items:stretch}#prof{width:96px;height:96px}.pname{display:none}#bubble{font-size:20px}#bubble::before{top:50%;left:-11px;margin:-10px 0 0;border:10px solid transparent;border-left:0;border-right-color:var(--red)}}
+#notifs{position:fixed;right:14px;bottom:14px;z-index:20;display:grid;gap:8px;width:min(330px,calc(100vw - 28px))}
+.notif{background:var(--ink);color:var(--paper);border-radius:14px;padding:10px 14px;font-size:14px;box-shadow:0 10px 30px -10px rgba(0,0,0,.5);animation:slide .35s}
+.notif b{display:block;font-size:12px;opacity:.75}
+@keyframes slide{from{transform:translateY(20px);opacity:0}}
+</style>
+<section class="screen" id="game" hidden>
+ <div class="top"><div class="topin"><div><h2 id="rname">—</h2><span id="rstep"></span></div>
+  <div class="g">Indice de préparation<i><span id="gfill"></span></i><span id="gval">—</span></div>
+  <button class="tb" id="mute" aria-pressed="false">Son activé</button><button class="tb" id="quit">Abandonner</button></div></div>
+ <div class="arena">
+  <aside class="profbox">
+   <svg id="prof" viewBox="0 0 200 200" role="img" aria-label="Le correcteur">
+    <ellipse cx="100" cy="190" rx="62" ry="8" fill="currentColor" opacity=".12"/>
+    <path d="M40 200 Q42 158 100 152 Q158 158 160 200Z" fill="#2b3350"/>
+    <path d="M86 152 L100 176 L114 152Z" fill="#fff"/><path d="M97 160 L103 160 L106 196 L100 200 L94 196Z" fill="#d01c1c"/>
+    <circle cx="100" cy="88" r="56" fill="#f2c9a0"/><path d="M46 92 Q44 120 60 136 Q100 150 140 136 Q156 120 154 92 Q150 128 100 132 Q50 128 46 92Z" fill="#e5b388"/>
+    <path d="M44 80 Q46 28 100 28 Q156 28 156 80 Q146 50 124 48 Q110 40 96 48 Q66 44 44 80Z" fill="#6b6f7a"/>
+    <circle cx="44" cy="92" r="9" fill="#f2c9a0"/><circle cx="156" cy="92" r="9" fill="#f2c9a0"/>
+    <g fill="none" stroke="#18203a" stroke-width="4"><circle cx="76" cy="80" r="16" fill="rgba(255,255,255,.35)"/><circle cx="124" cy="80" r="16" fill="rgba(255,255,255,.35)"/><path d="M92 80 Q100 74 108 80 M60 78 L46 74 M140 78 L154 74"/></g>
+    <circle cx="76" cy="82" r="4.5" fill="#18203a"/><circle cx="124" cy="82" r="4.5" fill="#18203a"/>
+    <path id="brows" d="M62 52 L88 50 M112 50 L138 52" stroke="#3d404a" stroke-width="6" stroke-linecap="round" fill="none"/>
+    <path d="M100 88 Q94 104 100 108 Q104 109 106 106" stroke="#c8936a" stroke-width="3" fill="none"/>
+    <path d="M78 116 Q100 108 122 116 Q112 122 100 120 Q88 122 78 116Z" fill="#6b6f7a"/>
+    <path id="mouth" d="M80 128 Q100 130 120 128" stroke="#7a2a2a" stroke-width="4" stroke-linecap="round" fill="none"/>
+    <rect x="150" y="128" width="8" height="54" rx="3" fill="#d01c1c" transform="rotate(24 154 155)"/>
+   </svg>
+   <div class="pname">M. CORRECTUS, correcteur</div>
+   <div id="bubble" aria-live="polite">…</div>
+  </aside>
+  <main id="stage"></main>
+ </div>
+ <div id="notifs" aria-live="polite"></div>
+</section>
+
+<style>
+.card{background:var(--card);border:1px solid var(--edge);border-radius:18px;padding:clamp(18px,3vw,32px);box-shadow:0 18px 50px -30px rgba(20,30,70,.5);display:grid;gap:14px}
+.card h3{margin:0;font-size:clamp(19px,2.3vw,23px);line-height:1.3;text-wrap:balance}
+.intro{text-align:center;justify-items:center;padding-block:clamp(32px,6vw,64px)}
+.intro h2{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:900}
+.intro p{max-width:52ch;margin:0;color:var(--soft);font-size:17px}
+.kick{font-family:Caveat,cursive;color:var(--red)!important;font-size:26px!important}
+.score{font-size:clamp(56px,10vw,96px);font-weight:900;line-height:1}
+.score[data-lvl=bad]{color:var(--red)}.score[data-lvl=mid]{color:var(--amber)}.score[data-lvl=good]{color:var(--green)}
+.qhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:13px}
+.tag{background:color-mix(in srgb,var(--blue) 12%,transparent);color:var(--blue);padding:3px 10px;border-radius:99px;font-weight:600}
+.cnt{color:var(--soft)}
+.timer{height:6px;background:var(--edge);border-radius:99px;overflow:hidden}.timer i{display:block;height:100%;width:100%;background:var(--red);transition:width 1s linear}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;min-height:52px;padding:10px 14px;border:2px solid var(--edge);border-radius:12px;background:var(--paper);cursor:pointer;font-size:16px}
+.opt b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--edge);font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--ink)}
+.opt.good{border-color:var(--green);background:color-mix(in srgb,var(--green) 12%,var(--paper))}.opt.good b{background:var(--green);color:#fff}
+.opt.bad{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper));text-decoration:line-through;text-decoration-color:var(--red)}
+.opt.gone{opacity:.25}
+.jokers{display:flex;flex-wrap:wrap;gap:8px}.jk{min-height:44px;padding:6px 14px;border:2px dashed var(--soft);border-radius:10px;background:transparent;cursor:pointer;font-size:14px;font-weight:600}.jk:disabled{opacity:.3;cursor:not-allowed}
+.corr{border-left:5px solid var(--green);background:color-mix(in srgb,var(--green) 8%,transparent);padding:12px 16px;border-radius:0 12px 12px 0;display:grid;gap:8px;justify-items:start}
+.corr.ko{border-color:var(--red);background:color-mix(in srgb,var(--red) 7%,transparent)}.corr p{margin:0}
+.claim{font-size:clamp(20px,2.6vw,26px)!important;font-weight:800}
+.lbl{margin:0;font-weight:700;font-size:14px;color:var(--soft)}
+.stakes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stake{min-height:60px;border:2px solid var(--edge);border-radius:12px;background:var(--paper);cursor:pointer;font-weight:900;font-size:18px;display:grid;place-items:center}
+.stake small{font-weight:400;font-size:12px;color:var(--soft)}.stake.on{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--paper))}
+.tf{display:flex;gap:10px}.tfb{flex:1;font-size:20px}.tfb.good{background:var(--green);border-color:var(--green)}.tfb.bad{background:var(--red);border-color:var(--red)}
+.calcq{font-size:18px;line-height:1.5}
+table.mini{border-collapse:collapse;margin:10px 0;font-size:14px;display:block;overflow-x:auto}table.mini th,table.mini td{border:1px solid var(--edge);padding:6px 10px;white-space:nowrap;text-align:right}table.mini th{text-align:left;font-weight:600}
+.cin{display:flex;flex-wrap:wrap;gap:10px;align-items:center}.cin input{font-size:20px;min-height:48px;width:180px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--paper);color:var(--ink);font-weight:800}
+.unit{font-weight:800;font-size:18px}
+.match{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:12px}.col{display:grid;gap:8px;align-content:start}
+.mL,.mR{display:flex;gap:10px;align-items:center;text-align:left;min-height:52px;padding:8px 12px;border:2px solid var(--edge);border-radius:12px;background:var(--paper);cursor:pointer;font-size:15px}
+.mL{font-weight:800}.dot{flex:none;width:16px;height:16px;border-radius:50%;border:2px solid var(--soft);background:var(--c,transparent)}
+.linked{border-color:var(--c)}.linked .dot{border-color:var(--c)}.mL.sel{outline:3px solid var(--ink);outline-offset:1px}
+@media(max-width:600px){.match{grid-template-columns:1fr}}
+.tri{display:grid;gap:10px}.trow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--edge)}
+.trow.col1{grid-template-columns:1fr}.tlab{font-weight:600}
+.seg{display:flex;flex-wrap:wrap;gap:6px}.seg button{min-height:44px;padding:6px 12px;border:2px solid var(--edge);border-radius:10px;background:var(--paper);cursor:pointer;font-size:14px}
+.seg button.on{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+@media(max-width:700px){.trow{grid-template-columns:1fr}}
+.duel{text-align:center;justify-items:center}
+.dclock{display:grid;justify-items:center}.dclock b{font-size:56px;line-height:1;color:var(--red);font-weight:900}.dclock span{font-size:13px;color:var(--soft)}
+.dpair{font-weight:700;color:var(--soft)}
+.dword{font-size:clamp(22px,4vw,32px);font-weight:900;min-height:2.6em;display:grid;place-items:center;max-width:24ch;text-wrap:balance;padding:6px 14px;border-radius:12px;transition:background .15s}
+.dword.ok{background:color-mix(in srgb,var(--green) 18%,transparent)}.dword.ko{background:color-mix(in srgb,var(--red) 18%,transparent);animation:shake .35s}
+.dbtns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:560px}.dbtns .btn{min-height:64px}
+.dbtns .btn:last-child{background:var(--paper);color:var(--ink)}
+.copy{background:var(--paper);border:1px solid var(--edge);border-radius:10px;padding:16px 18px;line-height:2;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 2em}
+.sent{display:inline;border:0;background:transparent;padding:2px 3px;margin:0;font-size:17px;cursor:pointer;border-radius:4px;text-align:left;font-family:Caveat,cursive;font-size:23px;color:var(--blue);line-height:1.5}
+.sent:hover{background:color-mix(in srgb,var(--red) 8%,transparent)}
+.sent.struck{text-decoration:line-through;text-decoration-color:var(--red);text-decoration-thickness:3px;color:var(--soft)}
+.doc{background:var(--paper);border:1px solid var(--edge);border-left:5px solid var(--blue);padding:12px 16px;border-radius:0 10px 10px 0}.doc p{margin:4px 0 0}
+</style>
+
+<style>
+.verdict h3{margin-top:14px;font-size:22px}
+.stamp{justify-self:center;font-size:clamp(28px,6vw,54px);font-weight:900;letter-spacing:.04em;padding:10px 26px;border:6px double var(--red);color:var(--red);border-radius:12px;transform:rotate(-6deg);animation:stamp .5s cubic-bezier(.3,1.6,.6,1);text-align:center}
+.stamp.mid{border-color:var(--amber);color:var(--amber)}.stamp.good{border-color:var(--green);color:var(--green)}
+@keyframes stamp{from{transform:scale(2.4) rotate(-14deg);opacity:0}}
+.vscore{display:grid;justify-items:center}.vscore b{font-size:clamp(48px,9vw,80px);line-height:1}.vscore span{color:var(--soft)}
+.dk{font-family:Caveat,cursive;color:var(--red);font-size:24px;line-height:1.2;text-align:center;max-width:46ch;justify-self:center;margin:0}
+.bar{display:grid;grid-template-columns:minmax(0,200px) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:14px}
+.bar i{height:12px;background:var(--edge);border-radius:99px;overflow:hidden}.bar b{display:block;height:100%;background:var(--green)}
+.bar b[data-lvl=bad]{background:var(--red)}.bar b[data-lvl=mid]{background:var(--amber)}.bar em{font-style:normal;font-weight:800;text-align:right}
+@media(max-width:520px){.bar{grid-template-columns:1fr 48px}.bar i{grid-column:1/-1;grid-row:2}}
+.lead{margin:0;color:var(--soft)}
+.prio{display:grid;gap:8px}
+.pr{border:2px solid var(--edge);border-radius:12px;background:var(--paper);overflow:hidden}
+.pr summary{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;padding:10px 14px;cursor:pointer;min-height:48px;list-style:none}
+.pr summary::-webkit-details-marker{display:none}
+.rank{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:14px;background:var(--edge);flex:none}
+.pt{flex:1 1 220px;font-weight:700}.badge{font-size:13px;font-weight:800;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.pr.urg{border-color:var(--red)}.pr.urg .rank,.pr.urg .badge{background:var(--red);color:#fff}
+.pr.mid{border-color:var(--amber)}.pr.mid .rank,.pr.mid .badge{background:var(--amber);color:#fff}
+.pr.good .badge{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.pr ul{margin:0 14px 14px;padding-left:20px;display:grid;gap:6px}.nt{margin:0 14px 8px;font-size:15px}.untested{margin:4px 0;color:var(--soft)}
+.plan{list-style:none;padding:0;margin:0;display:grid;gap:8px}.plan li{display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;padding:10px 0;border-bottom:1px dashed var(--edge)}
+.plan b{font-family:Caveat,cursive;color:var(--red);font-size:26px;line-height:1}
+.errs{border:1px solid var(--edge);border-radius:12px;padding:10px 14px}.errs summary{cursor:pointer;font-weight:700;min-height:32px}
+.err{padding:10px 0;border-bottom:1px dashed var(--edge)}.err p{margin:6px 0 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:10px}
+@media print{body{background:#fff}.top,.profbox,.acts,#notifs{display:none!important}.arena{display:block}.pr{break-inside:avoid}details>*{display:block}}
+</style>
+
+<script>
+const TAGS={
+m1:"MSGN ch.1 · Produits, besoins et création de valeur",
+m2:"MSGN ch.2 · Ressources et financement",
+m3:"Mercatique ch.3 · Segmentation, offre et marque",
+m4:"MSGN ch.4 · Organisation de la production",
+m5:"MSGN ch.5 · Transformations numériques",
+m6:"MSGN ch.6 · Modes de vie",
+m7:"Mercatique ch.7 · Expérience de consommation",
+a1:"Module A1 · Pourcentages et évolutions",
+a2:"Module A2 · Valeur ajoutée",
+a3:"Module A3 · Bilan fonctionnel",
+a4:"Module A4 · Coûts complets et spécifiques",
+a5:"Module A5 · Prix, marges, acceptabilité",
+e1:"Éco ch.1 · Le poids de l'État",
+e2:"Éco ch.2 · Défaillances du marché et de l'État",
+e3:"Éco ch.3 · Politiques économiques et Europe",
+e4:"Éco ch.4 · Protection sociale et redistribution"};
+
+/* Fiche « l'essentiel » par chapitre : sert au plan de révision */
+const FICHES={
+m1:["4 approches marketing : réactive (demande exprimée), anticipatrice (besoin latent), créative (innovation qui crée le besoin), médiatrice (concilier client, entreprise, société).","Étude de marché : quantitative (questionnaire, gros échantillon, chiffres) ≠ qualitative (entretiens, petit échantillon, motivations et freins).","VA = CA − consommations intermédiaires ; elle est partagée entre salariés, État, prêteurs, associés et l'entreprise elle-même.","Modèles économiques : plateforme, low cost, gratuité, freemium. Une association crée surtout une valeur sociale, non marchande."],
+m2:["Ressources tangibles (locaux, machines) / intangibles (marque, brevet, données, savoir-faire) / humaines / financières.","Financement interne : autofinancement. Fonds propres externes : augmentation de capital (dilution du pouvoir). Endettement : emprunt, crédit-bail. Autres : subventions, financement participatif.","Choix du financement selon la stratégie, la situation financière (endettement) et l'environnement (taux, aides).","GPEC : anticiper les besoins en emplois et compétences (recrutement, formation)."],
+m3:["Segmenter (découper en groupes homogènes) → cibler (choisir les segments) → positionner (place dans l'esprit du client face aux concurrents).","Marketing de masse (une offre pour tous), différencié (une offre par segment), concentré (un seul segment), individualisé / one-to-one.","Offre globale = offre principale + offre associée (services, garanties). Gamme : largeur = nombre de lignes, profondeur = références par ligne.","Marque : capital de marque (valeur apportée par notoriété et image), protection par dépôt à l'INPI. Services : intangibles, non stockables, client participant. B2B : achat long, plusieurs décideurs."],
+m4:["Modes de production : à l'unité, en série, en continu ; production de services avec participation du client.","Flux tendus (déclenchés par la demande, stocks réduits) ≠ flux poussés (prévisions, stocks).","Productivité = production / facteur utilisé ; flexibilité = capacité d'adaptation aux variations de la demande ; mode projet = équipe temporaire autour d'un objectif.","Qualité et amélioration continue (petits progrès mesurés) ; supply chain : coordonner les flux du fournisseur au client final."],
+m5:["Dématérialisation : le papier devient flux numérique ; workflow : enchaînement automatisé des tâches.","PGI / ERP : une base de données unique partagée par tous les services.","Cloud, objets connectés, IA, données ouvertes : collecte et exploitation de données (prévision, maintenance prédictive, personnalisation).","Le diagramme des flux représente la circulation des informations entre acteurs."],
+m6:["Rapport au travail : télétravail, travail indépendant, équilibre vie privée / vie pro, droit à la déconnexion.","Économie de la fonctionnalité : vendre l'usage plutôt que le bien. Économie collaborative et du partage : échanges entre particuliers via des plateformes.","Consommation responsable : locavore, glanage, seconde main, anti-consumérisme.","Vie connectée : objets connectés, hyper-connectivité et ses risques."],
+m7:["Expérience de consommation : tout ce que vit le client autour de l'achat, source de valeur perçue.","Valeur perçue = bénéfices perçus comparés aux sacrifices (prix, temps, effort).","Marketing expérientiel : théâtralisation (mise en scène), sensoriel (5 sens), immersif (univers qui coupe du quotidien).","Satisfaction : enquêtes, avis en ligne, indicateurs de suivi."],
+a1:["Taux d'évolution = (V1 − V0) / V0 × 100.","Coefficient multiplicateur : CM = 1 + t. Taux successifs : on multiplie les CM (+10 % puis −10 % = ×0,99, soit −1 %).","Points ≠ pourcentage : de 4 % à 6 % = +2 points mais +50 %.","Toujours vérifier la vraisemblance d'un résultat."],
+a2:["VA = CA (ou production) − consommations intermédiaires (achats + services extérieurs). Les charges de personnel n'en font pas partie.","Taux de VA = VA / CA × 100.","Partage de la VA : salariés (salaires et cotisations), État (impôts), prêteurs (intérêts), associés (dividendes), entreprise (autofinancement).","La VA mesure la richesse créée, pas le bénéfice."],
+a3:["FRNG = ressources stables − emplois stables.","BFR = actif circulant d'exploitation (stocks + créances) − passif circulant d'exploitation (dettes fournisseurs, fiscales et sociales).","Trésorerie nette = FRNG − BFR. Négative : le FRNG ne couvre pas le BFR, l'entreprise dépend du découvert.","Amortissements cumulés : ressources stables. Découvert : trésorerie passive, jamais ressource stable."],
+a4:["Charges directes : affectées sans calcul à un produit. Indirectes : réparties par des clés.","Coût complet = charges directes + part des charges indirectes.","Fixes (indépendantes du volume) ≠ variables (suivent le volume) : une charge fixe unitaire baisse quand la production augmente.","Marge sur coût spécifique = CA − charges variables − charges fixes spécifiques ; si elle est positive, le produit aide à couvrir les charges communes."],
+a5:["Prix de vente HT = coût d'achat HT × (1 + taux de marge). TTC = HT × 1,2 si TVA à 20 %.","Taux de marge = marge / coût d'achat HT ; taux de marque = marge / prix de vente HT (il est plus faible que le taux de marge).","Coefficient multiplicateur = PV TTC / coût d'achat HT.","Prix d'acceptabilité : prix qui maximise 100 % − « trop cher » − « trop bon marché ». Coût cible = prix accepté HT − marge souhaitée."],
+e1:["État gendarme : fonctions régaliennes (police, justice, défense). État-providence : protection sociale, redistribution, régulation.","Entreprises publiques, semi-publiques (capital partagé), privées.","Déficit public = flux annuel (dépenses > recettes). Dette publique = stock des emprunts accumulés. Le déficit alimente la dette.","Financement des dépenses publiques : prélèvements obligatoires (impôts, cotisations) et emprunt."],
+e2:["Défaillances du marché : externalités, biens publics et communs, asymétries d'information, pouvoir de marché.","Bien public : non rival et non excluable (éclairage public). Bien commun : rival et non excluable (stock de poissons).","Externalité négative → taxe ou norme (pollueur-payeur) ; positive → subvention. Asymétrie → labels, obligation d'information.","Défaillance de l'État : intervention moins efficace que prévu (coûts, effets pervers)."],
+e3:["Cycles : expansion, récession (recul du PIB deux trimestres de suite), dépression, crise. Politique contracyclique : agir à l'inverse de la conjoncture.","Budgétaire (État : dépenses, impôts) ≠ monétaire (BCE : taux directeurs). Relance = plus de dépenses ou moins d'impôts ; hausse des taux = freiner l'inflation.","BCE : stabilité des prix (inflation proche de 2 %). Références européennes : déficit 3 % du PIB, dette 60 %.","Grilles : offre / demande et conjoncturel / structurel. Carré magique de Kaldor : croissance, emploi, prix, équilibre extérieur."],
+e4:["Protection sociale : logique d'assurance (cotisations → prestations) ≠ logique d'assistance (sous condition de ressources, financée par l'impôt).","Redistribution verticale (des aisés vers les modestes) ≠ horizontale (bien-portants vers malades, actifs vers retraités). Ce sont deux couples DIFFÉRENTS.","Impôt progressif : le taux augmente avec le revenu (impôt sur le revenu). La TVA est régressive : elle pèse plus sur les modestes.","Inégalités : Gini (0 = égalité parfaite, 1 = inégalité maximale), rapport interdécile D9/D1."]};
+
+/* QCM : [tag, notion, question, BONNE réponse, distracteur, distracteur, distracteur, explication] */
+const QCM=[
+["m1","Approches marketing","Une entreprise repère un besoin latent et lance une offre avant que la demande ne s'exprime. Elle adopte une approche…","anticipatrice","réactive","médiatrice","de masse","L'approche anticipatrice devance un besoin latent. La réactive répond à une demande déjà exprimée."],
+["m1","Approches marketing","L'approche médiatrice cherche à…","concilier les attentes du client, de l'entreprise et de la société","répondre au plus vite à une demande déjà exprimée par le marché","imposer une innovation sans étude préalable du marché visé","réduire les prix pour attirer les clients les plus sensibles","Médiatrice = arbitrer entre intérêt du client, de l'entreprise et de la société (environnement, santé…)."],
+["m1","Étude de marché","Une étude qualitative cherche avant tout à…","comprendre les motivations et les freins des consommateurs","mesurer précisément la taille du marché en volume","obtenir des données chiffrées sur un large échantillon représentatif","calculer la part de marché de chaque concurrent","Le qualitatif (entretiens, petits échantillons) explore le « pourquoi ». Le quantitatif mesure « combien »."],
+["m1","Étude de marché","Un questionnaire administré à 1 000 personnes relève d'une méthode…","quantitative","qualitative","de veille","documentaire","Grand échantillon + réponses chiffrables = méthode quantitative."],
+["m1","Modèle économique","Le modèle freemium consiste à…","offrir une version de base gratuite et faire payer les options","vendre le produit au prix le plus bas observé sur le marché","financer l'offre grâce aux dons des utilisateurs","mettre en relation vendeurs et acheteurs contre commission","Freemium = free + premium : la base est gratuite, les fonctions avancées sont payantes."],
+["m1","Modèle économique","Un modèle low cost repose avant tout sur…","une offre dépouillée pour réduire fortement les coûts","une offre haut de gamme très personnalisée pour chaque client","la gratuité financée par les recettes publicitaires","la vente de l'usage plutôt que du bien","Le low cost supprime tout le superflu pour baisser les coûts et donc les prix."],
+["m1","Valeur sociale","Une association qui distribue gratuitement des repas crée principalement une valeur…","sociale, sans contrepartie marchande directe","marchande, mesurée par son chiffre d'affaires","boursière, reflétée par le cours de ses actions","financière, distribuée à ses membres fondateurs","Les organisations de la société civile créent une valeur sociale, non marchande."],
+["m1","Innovation","Proposer un service de réparation inclus à l'achat d'un vélo est un exemple…","d'intégration de services à l'offre de biens","d'innovation de procédé dans la fabrication du vélo","de stratégie de désintermédiation","de marketing de masse indifférencié","Le programme cite l'intégration de services à l'offre de biens comme forme d'innovation produit."],
+["m1","Veille","La veille commerciale consiste à…","surveiller en continu clients, concurrents et fournisseurs","contrôler la qualité des produits finis à la sortie de l'usine","fixer le prix de vente à partir des coûts","recruter de nouveaux commerciaux chaque année","La veille est une surveillance continue de l'environnement commercial."],
+["m1","Partage de la valeur","Le partage de la valeur ajoutée rémunère notamment…","les salariés, l'État, les prêteurs et les associés","les fournisseurs, les clients et les concurrents","les consommateurs finaux et les sous-traitants","les fournisseurs de matières et les distributeurs du produit","La VA rémunère salariés, État, prêteurs, associés et l'entreprise (autofinancement). Les fournisseurs sont payés via les consommations intermédiaires."],
+["m2","Ressources","Un brevet, une marque ou une base de données clients sont des ressources…","intangibles","tangibles","financières","humaines","Ressources intangibles (immatérielles) : sans substance physique."],
+["m2","GPEC","La gestion prévisionnelle des emplois et des compétences (GPEC) vise à…","anticiper les besoins futurs en compétences","fixer le montant des salaires de l'an prochain","contrôler les horaires de présence des salariés","remplacer les salariés par des intérimaires","GPEC = anticiper : recrutements et formations à prévoir."],
+["m2","Financement","L'autofinancement correspond au financement de l'activité par…","les ressources générées par l'entreprise elle-même","un emprunt à long terme contracté auprès d'une banque","l'apport de nouveaux associés au capital","une subvention versée par la région","Autofinancement = financement interne, issu de l'activité."],
+["m2","Financement","Le crédit-bail permet à l'entreprise de…","utiliser un bien loué avec une option d'achat","obtenir un prêt bancaire sans fournir de garantie personnelle","vendre ses créances clients à un organisme","augmenter son capital auprès du grand public","Crédit-bail = location avec option d'achat en fin de contrat."],
+["m2","Financement","Le financement participatif (crowdfunding) consiste à…","collecter des fonds auprès de nombreux particuliers","emprunter auprès de la Banque centrale européenne","réinvestir les bénéfices de l'exercice précédent","céder une partie de ses immobilisations","Crowdfunding = des milliers de petits contributeurs, souvent via une plateforme."],
+["m2","Financement","Une augmentation de capital a pour inconvénient principal…","la dilution du pouvoir des associés existants","le remboursement obligatoire à une date fixée","le paiement d'intérêts chaque mois à la banque","la baisse immédiate du chiffre d'affaires","De nouveaux associés = le pouvoir des anciens est dilué. Pas de remboursement ni d'intérêts."],
+["a3","FRNG","Le fonds de roulement net global (FRNG) se calcule par :","Ressources stables − emplois stables","Actif circulant − passif circulant","Trésorerie active − trésorerie passive","Capitaux propres − dettes financières","FRNG = ressources stables − emplois stables : ce qui reste des ressources durables après financement des investissements."],
+["a3","BFR","Le besoin en fonds de roulement (BFR) apparaît principalement parce que…","les clients paient après que l'entreprise a réglé ses charges","l'entreprise investit chaque année dans de nouvelles machines de production","les associés apportent de nouveaux capitaux","la banque accorde un découvert à l'entreprise","Le BFR naît des décalages du cycle d'exploitation : stocks et crédit clients à financer."],
+["a3","Trésorerie nette","La trésorerie nette est égale à :","FRNG − BFR","BFR − FRNG","FRNG + BFR","Ressources stables − BFR","Relation fondamentale : TN = FRNG − BFR."],
+["a3","BFR","Une grande surface payée comptant par ses clients mais qui paie ses fournisseurs à 60 jours a souvent…","un BFR négatif, qui lui procure des ressources","un BFR très élevé à financer chaque mois par découvert","un FRNG obligatoirement négatif","une valeur ajoutée négative","Encaissement immédiat + paiement différé = les fournisseurs financent le cycle : BFR négatif."],
+["m3","Positionnement","Le positionnement d'un produit désigne…","sa place dans l'esprit des consommateurs face aux concurrents","l'emplacement du produit dans les rayons et sur les têtes de gondole","le découpage du marché en groupes homogènes","le choix du ou des segments visés par l'entreprise","Segmenter = découper ; cibler = choisir ; positionner = place perçue face aux concurrents."],
+["m3","Stratégies de ciblage","Proposer une offre adaptée à chacun de plusieurs segments correspond au marketing…","différencié","concentré","de masse","individualisé","Plusieurs segments, une offre par segment = marketing différencié."],
+["m3","Stratégies de ciblage","Concentrer tous ses efforts sur un seul segment correspond au marketing…","concentré","différencié","de masse","médiateur","Un seul segment visé = marketing concentré."],
+["m3","Offre globale","Dans l'offre globale, la livraison ou l'extension de garantie relèvent de…","l'offre associée","l'offre principale","la gamme courte","la stylique du produit","Offre globale = offre principale + offre associée (services complémentaires)."],
+["m3","Marque","Le capital de marque correspond…","à la valeur apportée par la notoriété et l'image","au capital social apporté par les fondateurs de l'entreprise","au nombre total de produits vendus sous cette marque","au budget publicitaire annuel consacré à la promotion de la marque","Le capital de marque est la valeur ajoutée par la marque elle-même, grâce à sa notoriété et à son image."],
+["m3","Marque","En France, une marque se protège par un dépôt auprès de…","l'INPI","la CNIL","l'INSEE","l'URSSAF","INPI = Institut national de la propriété industrielle."],
+["m3","Services","Une spécificité de l'offre de services est…","son intangibilité : le service ne se stocke pas","sa capacité à être stocké longtemps comme un produit physique","sa production entièrement automatisée","l'absence de participation du client","Un service est intangible, non stockable, et le client participe souvent à sa production."],
+["m3","B2B / B2C","Une offre B2B se distingue souvent d'une offre B2C par…","un processus d'achat plus long avec plusieurs décideurs","un achat impulsif réalisé par un particulier","des volumes d'achat généralement plus faibles qu'avec les particuliers","l'absence de toute négociation sur le prix","En B2B, l'achat est rationnel, long, négocié, avec plusieurs décideurs."],
+["m3","Gamme","La profondeur d'une gamme correspond…","au nombre de références dans une même ligne de produits","au nombre de lignes de produits différentes","au niveau de prix des produits les plus chers de la gamme","à la durée de vie moyenne des produits","Profondeur = références par ligne ; largeur = nombre de lignes."],
+["m4","Modes de production","Construire un paquebot sur commande relève de la production…","à l'unité","en série","en continu","de masse","Produit unique réalisé à la demande = production à l'unité."],
+["m4","Flux","En flux tendus, la production est déclenchée…","par la demande réelle des clients","par les prévisions de ventes, avec des stocks","par la disponibilité des machines","par les fournisseurs selon leurs délais","Flux tendus (tirés) = demande. Flux poussés = prévisions et stocks."],
+["m4","Supply chain","La gestion de la chaîne logistique crée de la valeur en…","coordonnant les flux du fournisseur au client final","augmentant les stocks à chaque étape du circuit","réduisant le nombre de produits de la gamme","supprimant les flux d'informations internes","Supply chain management : coordonner flux physiques et d'informations sur toute la chaîne."],
+["m4","Productivité","La productivité du travail mesure…","la quantité produite par heure ou par salarié","le bénéfice réalisé sur chaque produit vendu","le coût total pour fabriquer un produit","la part de marché gagnée en un an","Productivité = production / quantité de facteur utilisée."],
+["m4","Qualité","L'amélioration continue consiste à…","progresser par petites améliorations régulières et mesurées","renouveler les équipements à intervalles réguliers","contrôler la totalité des produits finis une fois par an en fin d'exercice","fixer un objectif de coût de production nul","Amélioration continue (roue de Deming, kaizen) : des progrès réguliers et mesurés."],
+["m4","Flexibilité","La flexibilité de la production permet de…","s'adapter rapidement aux variations de la demande","produire au coût le plus bas en très grande série","supprimer le contrôle qualité pour gagner du temps","appliquer des horaires identiques à chaque salarié","Flexibilité = capacité d'adaptation (volumes, modèles, horaires)."],
+["m4","Mode projet","Le mode projet se caractérise par…","une équipe temporaire réunie autour d'un objectif précis","une production répétitive sur une chaîne fixe","une hiérarchie permanente et très centralisée autour du dirigeant","la sous-traitance de toute l'activité","Mode projet : équipe temporaire, objectif, délai, budget."],
+["m5","PGI","Un progiciel de gestion intégré (PGI / ERP) permet…","de partager une base de données unique entre les services","de remplacer progressivement les salariés de production par des robots industriels","de protéger juridiquement les brevets de l'entreprise","de publier automatiquement les comptes au greffe","Le PGI interface production et gestion autour d'une base de données unique."],
+["m5","Technologies","Les objets connectés installés sur des machines permettent surtout…","de collecter en temps réel des données","de supprimer la consommation d'électricité","de vendre directement aux consommateurs finaux sans intermédiaire","de calculer automatiquement la TVA due","L'IoT collecte des données exploitées ensuite (pilotage, prévision, maintenance)."],
+["m5","Données et algorithmes","La maintenance prédictive repose sur…","l'analyse de données de capteurs pour anticiper les pannes","la réparation rapide des machines une fois qu'elles sont tombées en panne","le remplacement systématique des machines anciennes","la sous-traitance des réparations à un prestataire","Prédictive = on anticipe grâce aux données. Corrective = on répare après la panne."],
+["m5","Dématérialisation","La dématérialisation des processus consiste à…","remplacer les supports papier par des flux numériques","délocaliser la production dans un pays voisin moins coûteux","supprimer le système d'information de l'entreprise","réduire le nombre de produits fabriqués","Dématérialiser = passer du papier au numérique (factures, commandes…)."],
+["m5","Données ouvertes","Les données ouvertes (open data) sont des données…","librement accessibles et réutilisables","réservées aux dirigeants de l'entreprise","protégées par un brevet industriel","vendues aux annonceurs publicitaires","Open data : accès et réutilisation libres, souvent publiées par les administrations."],
+["m5","Workflow","Le workflow désigne…","l'automatisation de l'enchaînement des tâches d'un processus","le volume total de production annuelle de l'entreprise et de ses filiales","le flux de trésorerie encaissé chaque mois","la circulation des clients dans le magasin","Workflow = flux de travaux automatisé : qui fait quoi, dans quel ordre."],
+["m6","Économie de la fonctionnalité","L'économie de la fonctionnalité consiste à…","vendre l'usage d'un bien plutôt que le bien lui-même","vendre des biens plus fonctionnels à un prix nettement réduit","produire des biens à obsolescence programmée","supprimer les fonctions inutiles d'un produit","Exemple : louer des pneus au kilomètre plutôt que les vendre."],
+["m6","Consommation responsable","Le mouvement locavore consiste à…","consommer des produits issus d'un rayon géographique proche","acheter en ligne pour réduire ses déplacements en voiture","louer plutôt qu'acheter ses biens d'équipement","consommer des produits labellisés commerce équitable","Locavore = manger local."],
+["m6","Rapport au travail","Le droit à la déconnexion vise à…","protéger le temps de repos face aux outils numériques","interdire le télétravail dans les entreprises","limiter l'usage d'internet au domicile des salariés le soir","réduire la facture d'électricité de l'entreprise","Il protège le repos et la vie privée des salariés hyper-connectés."],
+["m6","Économie collaborative","L'essor de la location entre particuliers et de la seconde main traduit…","une évolution vers l'usage et la sobriété","une hausse de la propriété individuelle des biens","un recul du numérique dans la consommation","un retour à la consommation de masse standardisée","Usage, partage, sobriété : économie collaborative et consommation responsable."],
+["m6","Rapport au travail","Le développement du télétravail oblige les organisations à…","repenser l'encadrement et l'équilibre vie privée / vie pro","augmenter la surface de leurs bureaux","renoncer aux outils numériques collaboratifs","imposer des horaires plus rigides et un contrôle de présence renforcé","Nouveau rapport au travail : lieu, temps, hiérarchie et équilibre de vie sont bousculés."],
+["m6","Consommation responsable","Le glanage désigne…","le fait de récupérer des produits délaissés ou invendus","l'achat groupé de produits en grande quantité à prix réduit","la revente de produits neufs sur une plateforme","la location de biens entre particuliers","Glaner : ramasser ce qui est laissé (fins de marché, invendus)."],
+["m7","Marketing expérientiel","Le marketing sensoriel consiste à…","solliciter les cinq sens pour influencer le client","analyser en détail les données personnelles collectées sur les clients","baisser les prix pour déclencher l'achat","segmenter le marché selon le revenu","Odeurs, musique, lumière, toucher, goût : les cinq sens."],
+["m7","Marketing expérientiel","La théâtralisation de l'offre consiste à…","mettre en scène le point de vente","baisser les prix pendant les périodes de soldes","augmenter le nombre de références en rayon","réduire le personnel de vente en magasin","Théâtraliser = scénographie, décor, animations."],
+["m7","Valeur perçue","La valeur perçue d'une offre correspond…","aux bénéfices perçus comparés aux sacrifices consentis","au coût de production réel supporté par l'entreprise","au prix de vente fixé par le leader du marché","à la marge réalisée par le distributeur final","Valeur perçue = ce que le client pense recevoir face à ce qu'il donne (prix, temps, effort)."],
+["m7","Satisfaction","Pour mesurer la satisfaction client, une entreprise peut utiliser…","des enquêtes, les avis en ligne et des indicateurs","le calcul de son fonds de roulement","le nombre total de ses salariés","le montant de son capital social à la création","Mesure de la satisfaction : enquêtes, avis, indicateurs de suivi."],
+["m7","Marketing expérientiel","Le marketing immersif cherche à…","plonger le client dans un univers coupé du quotidien","envoyer des promotions par SMS aux clients fidèles","réduire la durée d'attente lors du passage en caisse","comparer en ligne les prix pratiqués par les concurrents directs","Immersif = univers complet (réalité virtuelle, décor total…)."],
+["a1","Taux d'évolution","Un prix passe de 80 € à 100 €. Le taux d'évolution est de :","+25 %","+20 %","+80 %","+2 %","(100 − 80) / 80 × 100 = +25 %. On divise toujours par la valeur de départ."],
+["a1","Taux successifs","Une hausse de 10 % suivie d'une baisse de 10 % donne au final…","une baisse de 1 %","une stabilité du prix","une hausse de 1 %","une baisse de 10 %","1,10 × 0,90 = 0,99, soit −1 %. Les taux successifs ne s'additionnent pas."],
+["a1","Points et pourcentages","Un taux passe de 7 % à 8 %. Il a augmenté de…","1 point, soit environ +14,3 %","1 %, soit exactement 1 point","14,3 points de pourcentage","8 points de pourcentage","Écart de taux = 1 point. Variation relative = (8 − 7) / 7 ≈ +14,3 %."],
+["a5","Taux de marque","Le taux de marque se calcule en rapportant la marge…","au prix de vente HT","au coût d'achat HT","au prix de vente TTC","au chiffre d'affaires annuel","Taux de marque = marge / PV HT. Taux de marge = marge / coût d'achat HT."],
+["a5","Prix d'acceptabilité","Le prix d'acceptabilité est…","le prix accepté par le plus grand nombre de consommateurs","le prix le plus bas permettant tout juste de couvrir les coûts de revient","le prix pratiqué par le leader du marché","le prix maximal autorisé par la loi","Il maximise le pourcentage d'acheteurs potentiels (ni trop cher, ni trop bon marché)."],
+["a5","Coefficient multiplicateur","Le coefficient multiplicateur permet de passer…","du coût d'achat HT au prix de vente TTC","du prix TTC au montant de la TVA","du chiffre d'affaires de l'entreprise à sa valeur ajoutée","du coût complet à la marge spécifique","Coefficient multiplicateur = PV TTC / coût d'achat HT."],
+["a5","Coût cible","Le coût cible s'obtient en partant…","du prix accepté par le marché, moins la marge souhaitée","des coûts de production, auxquels on ajoute une marge fixe","du prix pratiqué par le concurrent le plus cher","du coût de l'année précédente plus l'inflation","Méthode du coût cible : on part du marché (prix cible) et on en déduit le coût à ne pas dépasser."],
+["a4","Charges indirectes","Les charges indirectes sont…","réparties entre les produits par des clés","affectées sans calcul à un produit précis","proportionnelles aux quantités vendues de chaque produit","exclues du calcul du coût complet","Indirectes = communes à plusieurs produits → clés de répartition."],
+["a4","Marge sur coût spécifique","La marge sur coût spécifique d'un produit permet de juger…","sa contribution à la couverture des charges communes","son prix de vente optimal face aux concurrents sur le marché","sa part dans le chiffre d'affaires total","le niveau de stock à conserver","MCS = CA − charges variables − charges fixes spécifiques. Elle doit couvrir les charges communes."],
+["a2","Taux de valeur ajoutée","Le taux de valeur ajoutée se calcule par :","VA / chiffre d'affaires × 100","VA / charges de personnel × 100","Chiffre d'affaires / VA × 100","Bénéfice / VA × 100","Taux de VA = part du CA qui constitue de la richesse créée par l'entreprise."],
+["a4","Coût complet / spécifique","Un produit déficitaire en coût complet mais à marge sur coût spécifique positive…","aide à couvrir les charges communes : le supprimer peut aggraver le résultat","doit être abandonné tout de suite pour améliorer mécaniquement le résultat de l'entreprise","ne change rien au résultat global de l'entreprise, qu'on le garde ou non","révèle une erreur dans la répartition de la TVA entre les différents produits","Si on le supprime, ses charges communes restent à couvrir par les autres produits."],
+["e1","État gendarme / providence","L'État gendarme limite son intervention…","aux fonctions régaliennes : police, justice, défense","à la protection sociale et à la redistribution","à la gestion des grandes entreprises industrielles","à la fixation des prix des biens courants","État gendarme = régalien. État-providence = protection sociale et redistribution en plus."],
+["e1","État gendarme / providence","L'État-providence se caractérise notamment par…","une protection sociale étendue contre les risques sociaux","le retrait progressif de l'État de l'activité économique","la privatisation des services de police et de justice","la suppression des impôts directs","L'État-providence protège contre les risques sociaux (maladie, chômage, vieillesse…)."],
+["e1","Déficit / dette","La dette publique correspond…","au stock des emprunts publics accumulés et non remboursés","à l'écart annuel entre dépenses et recettes publiques","au montant des impôts collectés par l'État sur une année","aux dépenses sociales versées aux ménages","Dette = stock. Déficit = flux annuel. C'est LA confusion la plus sanctionnée du thème."],
+["e1","Déficit / dette","Le solde budgétaire est déficitaire lorsque…","les dépenses publiques dépassent les recettes publiques","les importations dépassent les exportations","la dette publique diminue nettement d'une année sur l'autre","les recettes fiscales dépassent les dépenses","Déficit public = dépenses > recettes sur l'année."],
+["e1","Financement des dépenses","Les dépenses publiques sont financées principalement par…","les prélèvements obligatoires et l'emprunt","les bénéfices des entreprises privées","la création monétaire directe par la BCE","les dons des ménages aux associations","Impôts et cotisations, et l'emprunt pour couvrir le déficit."],
+["e1","Entreprises publiques","Une entreprise dont le capital est partagé entre l'État et des actionnaires privés est…","semi-publique","publique","privée","associative","Capital mixte État / privé = entreprise semi-publique."],
+["e1","Libéralisme / interventionnisme","Les partisans du libéralisme économique estiment que…","le marché alloue efficacement les ressources, l'État restant limité","l'État doit planifier la production nationale année après année","les prix des biens courants doivent être fixés par décret","la protection sociale doit couvrir l'ensemble des risques","Libéralisme : confiance dans le marché, État limité. Interventionnisme : l'État corrige et régule."],
+["e2","Externalités","Une usine qui pollue une rivière sans compenser les riverains génère…","une externalité négative","une externalité positive","une asymétrie d'information","un bien public","Effet négatif sur un tiers, sans compensation par le marché."],
+["e2","Asymétrie d'information","L'asymétrie d'information désigne une situation où…","une partie à l'échange en sait plus que l'autre","l'État fixe les prix à la place du marché","un offreur unique domine le marché","les consommateurs n'ont pas accès au crédit","Exemple type : la voiture d'occasion, le vendeur connaît les défauts."],
+["e2","Biens publics / communs","Un bien public se caractérise par…","la non-rivalité et la non-excluabilité","la rivalité et la non-excluabilité","la rivalité et l'excluabilité","la non-rivalité et l'excluabilité","Public : ni rival ni excluable. Commun : rival mais non excluable."],
+["e2","Biens publics / communs","Une nappe phréatique ou un stock de poissons est un exemple de…","bien commun","bien public","bien de club","bien privé","Rival (ce que je pêche, tu ne le pêches pas) mais non excluable = bien commun."],
+["e2","Corriger les défaillances","Le principe pollueur-payeur se traduit par exemple par…","une taxe sur les émissions polluantes","une subvention aux entreprises qui polluent","une baisse de l'impôt sur les sociétés","une hausse des allocations familiales","Faire payer au pollueur le coût qu'il impose aux autres."],
+["e2","Défaillances de l'État","On parle de défaillance de l'État lorsque…","son intervention aboutit à un résultat moins efficace que prévu","un marché ne parvient pas à produire un bien public","une entreprise pollue sans payer le coût de sa pollution","un vendeur dissimule volontairement un défaut de son produit à l'acheteur","Défaillance de l'État : coûts excessifs, effets pervers, mauvaise allocation."],
+["e2","Corriger les défaillances","Pour encourager une activité créant des externalités positives, l'État peut…","la subventionner","la taxer davantage","l'interdire par la loi","relever ses taux directeurs","Externalité positive → sous-production → subvention."],
+["e3","Politique budgétaire","Une politique budgétaire de relance consiste à…","augmenter les dépenses publiques ou baisser les impôts","relever les taux d'intérêt pour freiner l'inflation","réduire le déficit en augmentant les impôts","baisser la quantité de monnaie en circulation dans l'économie","Relance budgétaire = soutenir la demande par le budget de l'État."],
+["e3","Politique monétaire","L'objectif principal de la BCE est…","la stabilité des prix (inflation proche de 2 %)","le plein-emploi dans chaque pays de la zone euro","l'équilibre budgétaire de chaque État membre","un euro le plus faible possible face au dollar","Mandat de la BCE : stabilité des prix."],
+["e3","Politique monétaire","Pour freiner l'inflation, la BCE peut…","relever ses taux directeurs","baisser ses taux directeurs","augmenter les dépenses publiques","dévaluer l'euro par décision politique","Taux plus élevés → crédit plus cher → demande freinée → prix freinés."],
+["e3","Critères européens","Le cadre budgétaire européen retient comme valeur de référence…","un déficit public inférieur à 3 % du PIB","une inflation supérieure à 5 % par an","un chômage inférieur à 3 % des actifs","une dette publique supérieure à 100 % du PIB","Références : déficit 3 % du PIB, dette 60 % du PIB."],
+["e3","Zone euro","Dans la zone euro, un État ne peut plus mener seul…","sa politique monétaire","sa politique budgétaire","sa politique fiscale","sa politique sociale","La politique monétaire est unique et confiée à la BCE ; le budget reste national (mais encadré)."],
+["e3","Cycles","Une récession désigne…","un recul du PIB pendant au moins deux trimestres consécutifs","une hausse durable et générale du niveau des prix à la consommation","une baisse prolongée du taux de chômage","une période de forte croissance de l'activité","Récession = recul du PIB deux trimestres de suite (définition usuelle)."],
+["e3","Politique contracyclique","Une politique contracyclique consiste à…","agir à l'inverse de la conjoncture pour la stabiliser","accentuer les phases d'expansion de l'activité","maintenir les dépenses identiques quelle que soit la conjoncture","laisser le marché corriger les crises sans intervenir","Relancer en récession, freiner en surchauffe."],
+["e3","Carré magique de Kaldor","Le carré magique de Kaldor regroupe quatre objectifs :","croissance, plein-emploi, stabilité des prix, équilibre extérieur","croissance, équilibre budgétaire, dette publique faible, euro fort face au dollar","plein-emploi, hausse des salaires, profits, épargne","stabilité des prix, taux bas, dette faible, exportations","Quatre objectifs difficiles à atteindre en même temps, d'où le terme « magique »."],
+["e3","Offre / demande","Baisser les cotisations patronales pour réduire le coût du travail relève d'une politique…","d'offre","de demande","monétaire","de change","Politique d'offre : améliorer les conditions de production des entreprises."],
+["e3","Conjoncturel / structurel","Une politique structurelle vise à…","modifier durablement le fonctionnement de l'économie","corriger rapidement un ralentissement passager de l'activité économique","fixer le niveau des taux directeurs","équilibrer le budget sur une seule année","Structurel = long terme. Conjoncturel = court terme."],
+["e3","Politique de la concurrence","La politique de la concurrence vise notamment à…","sanctionner les ententes et les abus de position dominante","fixer le prix des biens de première nécessité","aider financièrement les entreprises nationales face à leurs concurrents étrangers","augmenter les droits de douane sur les importations","En France, l'Autorité de la concurrence ; en Europe, la Commission."],
+["e4","Progressivité","Un impôt progressif est un impôt dont…","le taux augmente avec le revenu imposable","le montant est identique pour chaque contribuable","le taux est le même quel que soit le revenu","le montant baisse quand le revenu augmente","Exemple : l'impôt sur le revenu et ses tranches."],
+["e4","Redistribution verticale / horizontale","La redistribution verticale vise à…","réduire les écarts de revenus entre aisés et modestes","couvrir les risques sociaux de l'ensemble des cotisants","transférer des revenus des actifs vers les retraités","financer les infrastructures publiques de transport","Verticale = des aisés vers les modestes. Horizontale = selon les risques (malades, retraités, familles)."],
+["e4","Assurance / assistance","En protection sociale, la logique d'assurance signifie que…","les prestations sont versées en contrepartie de cotisations","les prestations sont versées sous condition de ressources","les prestations sont financées par l'impôt, sans condition","les prestations sont versées par des mutuelles privées","Assurance = j'ai cotisé, je reçois. Assistance = sous condition de ressources, sans cotisation."],
+["e4","Inégalités","Le coefficient de Gini est égal à 0 lorsque…","les revenus sont parfaitement également répartis","un individu perçoit la totalité des revenus","le taux de pauvreté dépasse la moitié de la population","les revenus augmentent plus vite que les prix","0 = égalité parfaite ; 1 = inégalité maximale."],
+["e4","Assurance / assistance","Le RSA est un exemple de prestation relevant de la logique…","d'assistance","d'assurance","de capitalisation","de cotisation","RSA : sous condition de ressources, sans cotisation préalable."],
+["e4","Prélèvements obligatoires","Les prélèvements obligatoires comprennent…","les impôts et les cotisations sociales","les impôts et les emprunts publics","les cotisations et les dividendes","les amendes et les dons aux associations","PO = impôts + cotisations sociales. L'emprunt n'en fait pas partie."],
+["e4","Progressivité","La TVA est souvent qualifiée d'impôt régressif car…","elle pèse plus lourd dans le revenu des ménages modestes","son taux augmente avec le revenu du consommateur","elle ne s'applique qu'aux produits de luxe","elle est prélevée directement sur les salaires bruts des employés","Les modestes consomment une plus grande part de leur revenu : la TVA y pèse davantage."],
+["e4","Redistribution verticale / horizontale","La redistribution horizontale opère des transferts…","des bien-portants vers les malades, des actifs vers les retraités","des ménages aisés vers les ménages les plus modestes","des entreprises vers leurs actionnaires sous forme de dividendes","des pays riches vers les pays pauvres","Horizontale = couverture des risques, quel que soit le revenu."],
+["e4","Inégalités","Le rapport interdécile D9/D1 compare…","les revenus des 10 % les plus aisés et des 10 % les plus modestes","la part des revenus détenue par la moitié la plus pauvre de la population","le niveau de vie moyen à celui de l'année précédente","le taux de pauvreté au seuil de 60 % du revenu médian","D9/D1 = revenu plancher des 10 % les plus aisés / revenu plafond des 10 % les plus modestes."]
+];
+
+/* Vrai/faux : [tag, notion, affirmation, vrai?, explication] */
+const VF=[
+["a2","Valeur ajoutée","Une entreprise peut avoir un chiffre d'affaires élevé et une valeur ajoutée faible.",true,"Oui : un distributeur qui achète beaucoup a de grosses consommations intermédiaires, donc une VA faible."],
+["a2","Valeur ajoutée","Les salaires versés font partie des consommations intermédiaires.",false,"Non : les salaires sont une rémunération prélevée SUR la valeur ajoutée, pas une consommation intermédiaire."],
+["a3","BFR","Le BFR est un emploi stable inscrit en haut du bilan fonctionnel.",false,"Non : il naît du cycle d'exploitation (stocks, créances, dettes fournisseurs)."],
+["a3","Trésorerie nette","Une trésorerie nette négative signifie que le FRNG ne couvre pas le BFR.",true,"TN = FRNG − BFR < 0 : l'entreprise dépend des concours bancaires."],
+["a3","Bilan fonctionnel","Un emprunt bancaire à 5 ans est une ressource stable.",true,"Les dettes financières durables sont des ressources stables."],
+["a3","Bilan fonctionnel","Le découvert bancaire est une ressource stable.",false,"Non : c'est de la trésorerie passive, une ressource de court terme."],
+["m2","Financement","L'autofinancement ne coûte strictement rien à l'entreprise.",false,"Pas de frais financiers, mais les bénéfices réinvestis ne sont pas distribués aux associés : il y a un coût d'opportunité."],
+["a4","Charges fixes / variables","Une charge fixe par unité diminue quand la production augmente.",true,"Le total est fixe, réparti sur plus d'unités : le coût fixe unitaire baisse."],
+["a4","Charges directes / indirectes","Une charge directe est forcément une charge variable.",false,"Non : un salaire affecté à un seul produit est direct et pourtant fixe. Les deux classements sont indépendants."],
+["a4","Coût complet","Le coût complet comprend les charges directes et les charges indirectes.",true,"Coût complet = charges directes + part des indirectes."],
+["a5","Taux de marge","Le taux de marge rapporte la marge au coût d'achat HT.",true,"Taux de marge = marge / coût d'achat HT × 100."],
+["a5","Prix TTC","Avec une TVA à 20 %, le prix TTC s'obtient en multipliant le prix HT par 1,2.",true,"TTC = HT × (1 + 0,20)."],
+["a5","Taux de marque","Pour un même produit, le taux de marque est supérieur au taux de marge.",false,"Non : même marge, mais divisée par le prix de vente (plus grand que le coût) : le taux de marque est plus faible."],
+["a1","Taux successifs","Une baisse de 50 % est compensée par une hausse de 50 %.",false,"0,5 × 1,5 = 0,75 : il manque 25 %. Il faut une hausse de 100 % pour revenir au départ."],
+["a1","Points et pourcentages","Passer de 4 % à 6 % représente +2 points et +50 %.",true,"Écart = 2 points ; variation relative = 2 / 4 = +50 %."],
+["m4","Flux","Le juste-à-temps augmente les stocks pour éviter les ruptures.",false,"Au contraire : il produit à la demande et réduit les stocks au minimum."],
+["m4","Modes de production","La production en continu convient aux produits très personnalisés.",false,"Non : le continu sert aux produits standardisés (raffinerie, électricité). Le personnalisé, c'est l'unité."],
+["m5","Données et algorithmes","La maintenance corrective intervient avant la panne.",false,"Non : corrective = après la panne. Préventive ou prédictive = avant."],
+["m5","PGI","Un PGI repose sur une base de données unique partagée par les services.",true,"C'est sa caractéristique principale : une information saisie une fois, partagée partout."],
+["m5","Données","Les données sont devenues une ressource stratégique pour les organisations.",true,"Elles permettent prévision, personnalisation et pilotage : c'est un patrimoine informationnel."],
+["m6","Rapport au travail","Le droit à la déconnexion concerne le temps de repos des salariés.",true,"Il protège le repos face aux mails et messages hors temps de travail."],
+["m6","Consommation responsable","La seconde main progresse notamment pour des raisons de pouvoir d'achat et d'écologie.",true,"Motivations économiques et responsables se combinent."],
+["m7","Expérience de consommation","L'expérience client se limite au moment du paiement en caisse.",false,"Non : elle couvre tout ce que vit le client avant, pendant et après l'achat."],
+["m7","Valeur perçue","Deux clients peuvent percevoir une valeur différente pour le même produit au même prix.",true,"La valeur perçue est subjective : bénéfices et sacrifices sont ressentis différemment."],
+["m1","Valeur sociale","Une association ne crée pas de valeur puisqu'elle ne cherche pas le profit.",false,"Elle crée une valeur sociale, non marchande (lien social, insertion, aide…)."],
+["m1","Modèle économique","Le freemium rend tout le service payant dès la première utilisation.",false,"Non : la version de base reste gratuite, seules les options sont payantes."],
+["m1","Étude de marché","Une étude qualitative s'appuie généralement sur de petits échantillons.",true,"Entretiens individuels ou de groupe : peu de personnes, mais en profondeur."],
+["m2","Ressources","Une marque peut valoir davantage que l'ensemble des usines d'une entreprise.",true,"Les ressources intangibles ont souvent une valeur considérable."],
+["m3","Stratégies de ciblage","Le marketing one-to-one adapte l'offre à chaque client individuellement.",true,"Marketing individualisé : une offre par client."],
+["m3","Gamme","La largeur d'une gamme correspond au nombre de références d'une même ligne.",false,"Non : ça, c'est la profondeur. La largeur = nombre de lignes de produits."],
+["e3","Politique monétaire","La politique monétaire de la zone euro est décidée par chaque banque centrale nationale.",false,"Non : elle est unique et décidée par la BCE."],
+["e3","Politique monétaire","Une baisse des taux directeurs vise à stimuler le crédit et l'activité.",true,"Crédit moins cher → consommation et investissement soutenus."],
+["e3","Critères européens","La valeur de référence européenne pour la dette publique est de 60 % du PIB.",true,"Références : 3 % du PIB pour le déficit, 60 % pour la dette."],
+["e1","Déficit / dette","Le déficit public et la dette publique sont deux notions identiques.",false,"Le déficit est un flux annuel ; la dette est un stock. Le déficit de l'année vient grossir la dette."],
+["e1","Déficit / dette","Un excédent budgétaire augmente la dette publique.",false,"Non : un excédent permet au contraire de rembourser, donc de réduire la dette."],
+["e3","Politique budgétaire","Une politique de rigueur peut freiner la croissance à court terme.",true,"Moins de dépenses ou plus d'impôts → demande freinée."],
+["e2","Externalités","En présence d'externalités positives, le marché a tendance à surproduire le bien.",false,"Il sous-produit : le producteur n'est pas payé pour le bénéfice qu'il apporte aux autres."],
+["e2","Biens publics / communs","Un bien commun est à la fois non rival et non excluable.",false,"Non : un bien commun est rival et non excluable. Non rival et non excluable, c'est un bien public."],
+["e2","Asymétrie d'information","Les labels et l'obligation d'information répondent aux asymétries d'information.",true,"Ils réduisent l'écart d'information entre vendeur et acheteur."],
+["e4","Progressivité","La TVA est un impôt progressif.",false,"Non : son taux ne dépend pas du revenu, et elle pèse plus sur les modestes : elle est régressive."],
+["e4","Redistribution verticale / horizontale","Les allocations familiales relèvent de la redistribution horizontale.",true,"Des ménages sans enfants vers les ménages avec enfants : couverture d'une charge, pas d'un niveau de revenu."],
+["e4","Inégalités","Un coefficient de Gini proche de 1 indique une forte égalité.",false,"Proche de 1 = très inégalitaire."],
+["e4","Assurance / assistance","Assurance / assistance et horizontale / verticale sont deux façons de dire la même chose.",false,"Ce sont deux couples distincts : l'un dit comment on a droit, l'autre qui finance qui."],
+["e3","Politique de la concurrence","Une amende infligée à une entente sur les prix relève de la politique de la concurrence.",true,"Les ententes faussent la concurrence et sont sanctionnées."]
+];
+
+/* Associations : [tag, notion, définition] */
+const MATCH=[
+["m1","Approche réactive","Répondre à une demande déjà exprimée par les consommateurs."],
+["m1","Freemium","Version de base gratuite, options avancées payantes."],
+["a2","Valeur ajoutée","Chiffre d'affaires diminué des consommations intermédiaires."],
+["a2","Consommations intermédiaires","Biens et services achetés puis transformés ou détruits pendant la production."],
+["m2","Ressource intangible","Actif sans substance physique : marque, brevet, savoir-faire, données."],
+["m2","GPEC","Anticipation des besoins futurs en emplois et en compétences."],
+["m2","Autofinancement","Financement par les ressources dégagées par l'activité elle-même."],
+["m2","Crédit-bail","Location d'un bien avec option d'achat en fin de contrat."],
+["a3","FRNG","Excédent des ressources stables sur les emplois stables."],
+["a3","BFR","Besoin né du décalage entre encaissements et décaissements d'exploitation."],
+["a3","Trésorerie nette","Différence entre le fonds de roulement et le besoin en fonds de roulement."],
+["m3","Positionnement","Place qu'occupe l'offre dans l'esprit des clients face aux concurrents."],
+["m3","Marketing concentré","Tous les efforts portés sur un seul segment du marché."],
+["m3","Offre associée","Services et éléments complémentaires qui accompagnent l'offre principale."],
+["m3","Capital de marque","Valeur apportée à un produit par la notoriété et l'image de sa marque."],
+["a4","Charge indirecte","Charge commune à plusieurs produits, répartie par des clés."],
+["a4","Marge sur coût spécifique","Contribution d'un produit à la couverture des charges communes."],
+["m4","Flux tendus","Production déclenchée par la demande, avec des stocks réduits au minimum."],
+["m4","Mode projet","Équipe temporaire mobilisée autour d'un objectif, d'un délai et d'un budget."],
+["m5","PGI","Logiciel reliant tous les services autour d'une base de données unique."],
+["m5","Maintenance prédictive","Anticipation des pannes grâce à l'analyse des données des capteurs."],
+["m6","Économie de la fonctionnalité","Vente de l'usage d'un bien plutôt que du bien lui-même."],
+["m6","Glanage","Récupération de produits délaissés, invendus ou laissés après récolte."],
+["m7","Théâtralisation","Mise en scène du point de vente pour susciter de l'émotion."],
+["m7","Valeur perçue","Bénéfices ressentis par le client comparés à ses sacrifices."],
+["a5","Prix d'acceptabilité","Prix jugé acceptable par la plus forte proportion de consommateurs."],
+["a5","Taux de marque","Marge rapportée au prix de vente hors taxes."],
+["e1","État-providence","État qui protège contre les risques sociaux et redistribue les revenus."],
+["e1","Déficit public","Excédent annuel des dépenses publiques sur les recettes publiques."],
+["e1","Dette publique","Stock des emprunts publics accumulés et non encore remboursés."],
+["e2","Externalité","Effet d'une activité sur un tiers, sans compensation par le marché."],
+["e2","Bien commun","Bien rival mais non excluable, menacé de surexploitation."],
+["e2","Bien public","Bien non rival et non excluable, que le marché produit mal."],
+["e3","Taux directeur","Taux auquel la banque centrale prête des liquidités aux banques."],
+["e3","Politique contracyclique","Action publique menée à l'inverse de la conjoncture pour la stabiliser."],
+["e3","Politique structurelle","Mesure qui modifie durablement le fonctionnement de l'économie."],
+["e4","Redistribution verticale","Transferts des ménages aisés vers les ménages modestes."],
+["e4","Redistribution horizontale","Transferts selon les risques : des actifs vers les retraités, des bien-portants vers les malades."],
+["e4","Logique d'assistance","Prestations sous condition de ressources, sans cotisation préalable."],
+["e4","Prélèvements obligatoires","Ensemble des impôts et des cotisations sociales."]
+];
+
+/* Tris : catégories + éléments [libellé, index de catégorie] */
+const TRI=[
+{t:"a3",n:"Classement des postes du bilan fonctionnel",title:"Range chaque poste dans le bilan fonctionnel",cats:["Emplois stables","Ressources stables","Actif circulant d'exploitation","Passif circulant d'exploitation"],items:[["Constructions",0],["Matériel de transport",0],["Brevet acquis",0],["Capital social",1],["Réserves",1],["Emprunt bancaire à 5 ans",1],["Amortissements cumulés",1],["Stocks de marchandises",2],["Créances clients",2],["Dettes fournisseurs",3],["Dettes fiscales et sociales",3]]},
+{t:"m2",n:"Typologie des ressources",title:"Quel type de ressource ?",cats:["Tangible","Intangible","Humaine","Financière"],items:[["Entrepôt logistique",0],["Robot de soudure",0],["Brevet déposé",1],["Notoriété de la marque",1],["Base de données clients",1],["Équipe de développeurs",2],["Compétences des techniciens",2],["Emprunt bancaire",3],["Apport des associés",3]]},
+{t:"a4",n:"Charges fixes et variables",title:"Charge fixe ou charge variable ?",cats:["Fixe","Variable"],items:[["Loyer de l'usine",0],["Assurance des locaux",0],["Salaire mensuel du comptable",0],["Amortissement du matériel",0],["Matières premières consommées",1],["Emballages des produits",1],["Commissions sur les ventes",1],["Frais de livraison par colis",1]]},
+{t:"m3",n:"Stratégies de ciblage",title:"Quelle stratégie de ciblage ?",cats:["De masse","Différencié","Concentré","Individualisé"],items:[["Un sel de table identique vendu partout avec un seul message",0],["Un soda unique pour tous, une seule campagne",0],["Un constructeur avec citadine, familiale et sportive pour trois cibles",1],["Une banque avec une offre jeunes, une offre familles, une offre seniors",1],["Une marque qui ne vend que des chaussures de trail ultra-techniques",2],["Une agence de voyages spécialisée dans la plongée sous-marine",2],["Des baskets personnalisées couleur par couleur sur le site",3],["Un costume réalisé sur mesure par un tailleur",3]]},
+{t:"m4",n:"Modes de production",title:"Quel mode de production ?",cats:["À l'unité","En série","En continu"],items:[["Construction d'un pont",0],["Fusée fabriquée sur commande",0],["Assemblage de smartphones",1],["Voitures sur chaîne de montage",1],["Meubles en kit",1],["Raffinerie de pétrole",2],["Production d'électricité",2],["Verre plat sortant d'un four",2]]},
+{t:"e3",n:"Politique budgétaire, monétaire ou de concurrence",title:"Quelle politique ?",cats:["Budgétaire","Monétaire","Concurrence"],items:[["Baisse de l'impôt sur le revenu",0],["Plan d'investissement public",0],["Hausse du taux normal de TVA",0],["Hausse des taux directeurs",1],["Rachat massif de titres par la banque centrale",1],["Prêts de liquidités aux banques",1],["Amende contre une entente sur les prix",2],["Interdiction d'une fusion qui créerait un monopole",2]]},
+{t:"e2",n:"Types de défaillances du marché",title:"Quelle défaillance du marché ?",cats:["Externalité négative","Externalité positive","Bien public","Bien commun","Asymétrie d'information"],items:[["Pollution d'une rivière par une usine",0],["Bruit d'un aéroport pour les riverains",0],["Vaccination qui protège l'entourage",1],["Ruches qui pollinisent les vergers voisins",1],["Éclairage public",2],["Défense nationale",2],["Stock de poissons en haute mer",3],["Nappe phréatique",3],["Voiture d'occasion au défaut caché",4],["Assuré qui cache un risque à son assureur",4]]},
+{t:"e4",n:"Assurance ou assistance",title:"Logique d'assurance ou d'assistance ?",cats:["Assurance","Assistance"],items:[["Allocation chômage (ARE)",0],["Pension de retraite de base",0],["Indemnités journalières maladie",0],["RSA",1],["Minimum vieillesse (ASPA)",1],["Complémentaire santé solidaire",1],["Prime d'activité",1]]},
+{t:"e4",n:"Redistribution verticale ou horizontale",title:"Redistribution verticale ou horizontale ?",cats:["Verticale","Horizontale"],items:[["Impôt progressif sur le revenu",0],["RSA",0],["Aides au logement sous condition de ressources",0],["Allocations familiales",1],["Remboursement des soins par l'Assurance maladie",1],["Pension de retraite",1]]}
+];
+
+/* Procès méthode : MSGN = QNAC (Q,N,A,C,poubelle) ; Éco = ARC (A,R,C,poubelle) */
+const PROCES=[
+{t:"a3",m:"QNAC",org:"VéloNova (données fictives)",doc:"VéloNova fabrique des vélos électriques. FRNG : 180 k€. BFR : 240 k€. Ses clients (des magasins) paient à 60 jours, ses fournisseurs sont payés à 30 jours.",q:"Analysez l'équilibre financier de VéloNova.",fr:[["VéloNova est une entreprise industrielle privée, à but lucratif, qui fabrique des vélos électriques.",0],["L'équilibre financier s'apprécie en comparant le FRNG, ressource stable disponible, au BFR né du cycle d'exploitation : TN = FRNG − BFR.",1],["Le FRNG (180 k€) est inférieur au BFR (240 k€) : la trésorerie nette atteint −60 k€, aggravée par des clients payant à 60 jours.",2],["VéloNova n'est donc pas en équilibre financier : elle devrait réduire ses délais clients ou renforcer ses ressources stables.",3],["Les vélos électriques sont très à la mode chez les urbains, ce qui est plutôt une bonne nouvelle pour la planète.",4]]},
+{t:"a2",m:"QNAC",org:"Fraîch'Box (données fictives)",doc:"Fraîch'Box vend des paniers repas. Cette année : CA 2 400 k€, consommations intermédiaires 1 560 k€. L'an dernier, son taux de valeur ajoutée était de 30 %.",q:"Fraîch'Box crée-t-elle davantage de valeur que l'an dernier ?",fr:[["Fraîch'Box est une entreprise privée à but lucratif qui commercialise des paniers repas.",0],["La valeur ajoutée mesure la richesse créée : VA = CA − consommations intermédiaires ; le taux de VA la rapporte au CA.",1],["Ici, VA = 2 400 − 1 560 = 840 k€, soit un taux de VA de 35 %, contre 30 % l'an dernier.",2],["Fraîch'Box crée donc proportionnellement plus de richesse qu'avant, ce qui élargit la valeur à partager entre ses parties prenantes.",3],["Les paniers repas permettent de manger plus équilibré, et franchement ça change des pâtes au beurre.",4]]},
+{t:"m7",m:"QNAC",org:"Maison Ondine (données fictives)",doc:"Maison Ondine, enseigne de cosmétiques, a refait ses boutiques : parfum signature diffusé à l'entrée, musique douce, cabine de maquillage scénarisée avec miroir en réalité augmentée. Satisfaction client : 7,1/10 avant, 8,4/10 après.",q:"Montrez que Maison Ondine cherche à enrichir l'expérience de consommation.",fr:[["Maison Ondine est une entreprise privée de distribution de cosmétiques en boutique.",0],["Le marketing expérientiel crée de la valeur perçue en sollicitant les sens (marketing sensoriel) et en mettant en scène l'offre (théâtralisation).",1],["Le parfum signature, la musique, la cabine scénarisée et le miroir en réalité augmentée ont fait passer la satisfaction de 7,1 à 8,4/10.",2],["Maison Ondine enrichit donc l'expérience client, ce qui augmente la valeur perçue et peut renforcer la fidélité.",3],["Personnellement, je trouve leurs rouges à lèvres un peu trop chers pour un budget de lycéen.",4]]},
+{t:"m4",m:"QNAC",org:"Kapsul (données fictives)",doc:"Kapsul fabrique des baskets en matériaux recyclés. Depuis un an, elle produit uniquement à la commande et a confié sa logistique à un prestataire. Stocks : −70 %. Délai de livraison : de 12 à 5 jours.",q:"Analysez les choix d'organisation de la production de Kapsul.",fr:[["Kapsul est une PME industrielle privée qui fabrique des baskets en matériaux recyclés.",0],["Produire en flux tendus, c'est produire au rythme de la demande ; externaliser, c'est confier durablement une activité à un prestataire.",1],["Kapsul produit à la commande et a externalisé sa logistique : ses stocks ont baissé de 70 % et ses délais sont passés de 12 à 5 jours.",2],["Ces choix renforcent la flexibilité et réduisent les coûts de stockage, au prix d'une dépendance envers le prestataire.",3],["Les baskets sont l'accessoire préféré des lycéens depuis des décennies, surtout les blanches.",4]]},
+{t:"m3",m:"QNAC",org:"Brindille (données fictives)",doc:"Brindille, marque de vêtements de randonnée, cible uniquement les randonneurs expérimentés. Prix 30 % au-dessus du marché, matières techniques, réparation à vie incluse, marque déposée à l'INPI.",q:"Caractérisez la stratégie marketing de Brindille.",fr:[["Brindille est une entreprise privée qui commercialise des vêtements techniques de randonnée.",0],["Le marketing concentré vise un seul segment ; le positionnement est la place que l'offre occupe dans l'esprit des clients face aux concurrents.",1],["Brindille cible les seuls randonneurs expérimentés, avec des prix 30 % au-dessus du marché et une réparation à vie incluse.",2],["Brindille mène donc un marketing concentré avec un positionnement haut de gamme, que son offre associée vient renforcer.",3],["La randonnée, c'est bien, mais il faut quand même prévoir des chaussettes de rechange.",4]]},
+{t:"e1",m:"ARC",org:"Pays A (données fictives)",doc:"Document 2 — Pays A, 2026 : solde public −5,8 % du PIB ; dette publique 113 % du PIB.",q:"Caractérisez la situation des finances publiques du pays A.",fr:[["Les finances publiques du pays A sont dégradées : son solde public est déficitaire et sa dette est élevée.",0],["Le document 2 indique un solde public de −5,8 % du PIB et une dette publique de 113 % du PIB en 2026.",1],["Ce déficit, un flux annuel, vient grossir la dette, un stock ; tous deux dépassent les références européennes de 3 % et 60 % du PIB.",2],["La dette, c'est comme un crédit pour une console : il faut bien la rembourser un jour, sinon maman n'est pas contente.",3]]},
+{t:"e3",m:"ARC",org:"Zone euro (scénario fictif)",doc:"Document 1 — Inflation dans la zone euro : 5,8 % sur un an. Le conseil des gouverneurs de la BCE relève ses taux directeurs de 0,5 point.",q:"Expliquez la décision de la BCE.",fr:[["La BCE mène une politique monétaire restrictive pour lutter contre l'inflation.",0],["Le document 1 montre une inflation de 5,8 % sur un an, près de trois fois l'objectif, et une hausse des taux directeurs de 0,5 point.",1],["Des taux plus élevés renchérissent le crédit, freinent la demande et donc les prix, au risque de ralentir la croissance.",2],["Les billets en euros changent de design de temps en temps, et c'est plutôt joli.",3]]},
+{t:"e4",m:"ARC",org:"Pays B (données fictives)",doc:"Document 3 — Coefficient de Gini des revenus : 0,52 avant redistribution ; 0,29 après impôts et prestations sociales.",q:"Montrez le rôle de la redistribution dans la réduction des inégalités.",fr:[["La redistribution réduit fortement les inégalités de revenus.",0],["Selon le document 3, le coefficient de Gini passe de 0,52 avant redistribution à 0,29 après impôts et prestations.",1],["Les impôts progressifs prélèvent davantage sur les aisés et les prestations soutiennent les modestes : c'est la redistribution verticale.",2],["Les inégalités existaient déjà dans l'Antiquité, comme on le voit dans pas mal de films de gladiateurs.",3]]},
+{t:"e2",m:"ARC",org:"Usine Delta (données fictives)",doc:"Document 4 — Une usine chimique rejette des eaux polluées dans une rivière ; les pêcheurs en aval perdent 40 % de leurs prises. L'État instaure une taxe de 2 € par m³ rejeté.",q:"Expliquez pourquoi l'État intervient dans cette situation.",fr:[["L'État intervient pour corriger une défaillance du marché : une externalité négative.",0],["Le document 4 indique que les rejets font perdre 40 % de leurs prises aux pêcheurs, sans compensation, et que l'État taxe 2 € le m³.",1],["La taxe fait payer à l'usine le coût qu'elle imposait aux autres (pollueur-payeur), ce qui l'incite à moins polluer.",2],["La pêche est un loisir très apprécié le dimanche matin, surtout quand il fait beau.",3]]}
+];
+const METH={QNAC:["Qualifier","Notion","Appui doc.","Conclusion","Poubelle"],ARC:["Affirmer","Référencer","Conclure","Poubelle"]};
+
+/* ===== Punchlines par chapitre : elles réutilisent le vocabulaire du cours ===== */
+const ROAST={
+m1:["Démarche réactive : tu attends qu'on te souffle la réponse. Personne ne viendra.","Pas besoin d'étude de marché : la demande pour ta réponse est nulle.","Freemium : tu as installé la version gratuite de ton cerveau. Les options payantes, c'était réviser.","Ta valeur ajoutée sur cette question : zéro. Tu as juste consommé de l'intermédiaire."],
+m2:["Ressources intangibles : ni savoir-faire, ni marque. Juste une réputation, et elle chute.","Ce projet, personne ne le financera. Ni banque, ni crowdfunding. Même ta grand-mère a refusé.","Ta GPEC personnelle a un trou : les compétences de ce chapitre n'ont jamais été recrutées."],
+m3:["Ton positionnement est limpide : bas de gamme, cible personne.","Tu fais du marketing de masse : la même erreur pour toutes les questions.","Même l'INPI refuserait de protéger une réponse pareille. Rien d'original, juste faux."],
+m4:["Ton cerveau tourne en flux tendus : zéro stock. Et là, la demande est arrivée.","Productivité de tes révisions : zéro notion à l'heure. La preuve est sous tes yeux.","Démarche qualité : on rappelle toute ta production. Défaut de fabrication généralisé."],
+m5:["Ton PGI interne n'a pas de base de données, juste des souvenirs de vidéos de 15 secondes.","Maintenance prédictive : cette panne, je la voyais venir depuis la première question.","Même une IA entraînée sur tes copies aurait mieux répondu. Et pourtant, quelles données…"],
+m6:["Économie de la fonctionnalité : tu as loué un cerveau, et tu ne t'en sers pas.","Toi, le droit à la déconnexion, tu l'appliques à ton cours depuis septembre.","Glanage : tu as ramassé une réponse qui traînait par terre. Elle était périmée."],
+m7:["Mon expérience client avec ta copie : immersive. Je suis plongé dans un cauchemar.","Valeur perçue de ta réponse : inférieure à son coût, c'est-à-dire mon temps.","Marketing sensoriel : cette réponse, je la sens mal. Elle sent l'impro."],
+a1:["Ton taux d'évolution depuis la rentrée : 0 %. De rien à rien, avec constance.","Tu additionnes des pourcentages. Ta calculatrice a demandé une rupture conventionnelle.","Ta note vient de prendre −50 %. Pour revenir au départ, il te faudra +100 %. Bon courage."],
+a2:["Ta valeur ajoutée sur cette copie : négative. Tu détruis de la richesse.","Les salaires dans les consommations intermédiaires ? La seule chose consommée ici, ce sont mes nerfs."],
+a3:["BFR de connaissances énorme, FRNG vide : ta trésorerie nette est à découvert.","Bilan fonctionnel de tes révisions : aucun emploi stable, aucune ressource stable. Juste du découvert.","Même ta banque refuse de couvrir ton découvert de connaissances."],
+a4:["Coût complet de cette erreur : un point, plus ta dignité en charge indirecte.","Marge sur coût spécifique de ta réponse : négative. On peut l'abandonner sans regret.","Charge fixe : ton ignorance. Elle ne varie pas, quel que soit le nombre de questions."],
+a5:["Prix d'acceptabilité de ta réponse : 0 €. 100 % des sondés la jugent douteuse.","Taux de marque : la seule marque ici, c'est celle de mon stylo rouge sur ta copie.","Tu confonds marge et marque. Ta marge d'erreur, elle, est gigantesque."],
+e1:["Déficit et dette, c'est pareil pour toi ? Comme ta note du jour et ta moyenne : les deux sont dans le rouge.","État-providence : tu attends qu'on te verse les points sans avoir cotisé.","Ta copie, c'est la dette publique : elle s'alourdit à chaque question, et personne ne sait comment tu vas rembourser."],
+e2:["Ta réponse a une externalité négative : elle fait baisser la moyenne de toute la classe.","Asymétrie d'information : je sais que tu n'as pas révisé. Toi, tu croyais que ça ne se voyait pas.","Défaillance du marché ? Non. Défaillance du candidat."],
+e3:["Plan de relance d'urgence : injecte des révisions, tes réserves sont à zéro.","La BCE relèverait ses taux rien que pour freiner ta confiance.","Tes révisions sont en récession depuis deux trimestres. C'est officiel.","Politique contracyclique : plus le bac approche, moins tu travailles."],
+e4:["Redistribution verticale : je prends tes points et je les donne à ceux qui ont révisé.","Logique d'assurance : pas de cotisation, pas de prestation. Pas de révision, pas de points.","Coefficient de Gini entre toi et ceux qui ont révisé : très proche de 1."]};
+const FAST=["Deux secondes pour te tromper. Efficace. Dommage que ce soit dans l'échec.","Tu as cliqué avant que ton cerveau ait fini de démarrer.","Réponse plus rapide que ta réflexion. Normal : il n'y a pas eu de réflexion.","Tu n'as pas lu la question. Je le sais. Tu le sais. Le chrono le sait."];
+const ESCAL=["Trois erreurs de suite. À ce stade, ce n'est plus de la malchance, c'est une méthode.","Série en cours. Tu es plus régulier dans l'erreur que dans tes révisions.","Le hasard ferait mieux que toi. Tu bats le hasard, mais à l'envers.","Je demande un arrêt de jeu. Pour moi, pas pour toi : je suis à bout.","Continue comme ça et je te mets dans le cours comme exemple de défaillance."];
+const STREAK=["Trois bonnes de suite. Je vérifie s'il y a quelqu'un derrière toi.","Série de bonnes réponses. Profite, la loi des grands nombres va te rattraper.","Tu commences à m'agacer. Dans le bon sens. Presque.","Bon. Admettons que tu aies ouvert ton cours. Une fois."];
+
+/* ===== Interprète ou dégage : [tag, notion, situation, BONNE interprétation, d, d, d, explication] ===== */
+const INTERP=[
+["a3","Interpréter le BFR","Le BFR représente 45 jours de chiffre d'affaires, le FRNG en couvre 20.","Le FRNG ne couvre pas le BFR : la trésorerie est négative et l'entreprise dépend du découvert.","Le BFR est financé par les ressources stables : la trésorerie de l'entreprise est donc positive.","Un BFR élevé montre que l'entreprise est très rentable et vend beaucoup à ses clients.","Le FRNG est trop élevé : l'entreprise immobilise trop de ressources stables inutilement.","TN = FRNG − BFR < 0 : le cycle d'exploitation est financé par des concours bancaires à court terme."],
+["a3","Interpréter la trésorerie","FRNG 300 k€, BFR 220 k€, trésorerie nette +80 k€.","Les ressources stables couvrent les investissements et tout le BFR : situation équilibrée.","Le BFR dépasse le FRNG : l'entreprise devra négocier rapidement un découvert auprès de sa banque.","Une trésorerie positive prouve que l'entreprise a réalisé un bénéfice sur l'exercice.","Un FRNG positif signifie que l'entreprise n'a plus de dettes financières à rembourser.","Trésorerie et résultat sont deux choses différentes : on peut être bénéficiaire et en manque de trésorerie."],
+["a3","Effet des délais clients","Le délai de règlement des clients passe de 30 à 60 jours.","Le BFR augmente : le crédit clients plus long pèse sur la trésorerie.","Le BFR diminue, puisque les clients règlent leurs factures plus tard qu'avant.","Le FRNG augmente mécaniquement, car les créances clients sont des ressources stables.","La valeur ajoutée augmente, car le chiffre d'affaires est encaissé sur une plus longue période.","Créances clients plus élevées → BFR plus élevé → trésorerie nette plus faible."],
+["a2","Interpréter le taux de VA","Le taux de valeur ajoutée passe de 42 % à 35 %.","La part de richesse créée dans le CA recule : les consommations intermédiaires pèsent plus.","Le bénéfice de l'entreprise a baissé de 7 % entre les deux années étudiées.","L'entreprise a réduit ses charges de personnel, ce qui fait mécaniquement baisser son taux de VA.","Le chiffre d'affaires a diminué de 7 points entre les deux années étudiées.","Taux de VA = VA / CA. S'il baisse, l'entreprise intègre moins de valeur dans ce qu'elle vend."],
+["a2","Partage de la VA","Partage de la VA : 68 % aux salariés, 6 % à l'entreprise (autofinancement).","L'essentiel rémunère le travail ; il reste peu pour autofinancer les investissements.","L'entreprise investit fortement grâce à un autofinancement très confortable cette année-là.","Les salariés sont sous-payés au profit des actionnaires, qui captent l'essentiel.","L'État prélève la plus grande partie de la valeur ajoutée créée par l'entreprise.","Il faut lire la répartition entre parties prenantes : 6 % pour l'entreprise, c'est peu pour investir."],
+["a4","Coût complet / spécifique","Produit B : résultat en coût complet −4 000 € ; marge sur coût spécifique +9 000 €.","B couvre une partie des charges communes : l'abandonner ferait perdre 9 000 €.","B est déficitaire : l'abandonner améliorerait le résultat global de l'entreprise de 4 000 €.","B est rentable : il dégage à lui seul un bénéfice net de 9 000 € pour l'entreprise.","B coûte 13 000 € de plus qu'il ne rapporte : il faut l'arrêter dès le prochain exercice.","Si on supprime B, ses charges communes restent : on perd sa marge de 9 000 €."],
+["a4","Charges fixes unitaires","La production passe de 1 000 à 2 000 unités ; les charges fixes restent à 20 000 €.","Le coût fixe unitaire passe de 20 € à 10 € : produire plus réduit le coût unitaire.","Les charges fixes doublent, puisqu'elles suivent l'augmentation de la production.","Le coût fixe unitaire double et passe de 20 € à 40 € par unité produite.","Le coût complet unitaire ne change pas, puisque les charges sont fixes.","20 000 / 1 000 = 20 € ; 20 000 / 2 000 = 10 € : ce sont des économies d'échelle."],
+["a5","Marge et marque","Taux de marge : 50 %. Taux de marque : 33,3 %.","Même marge, rapportée à deux bases : le coût d'achat et le prix de vente HT.","Le taux de marque est faux : il devrait être égal au taux de marge de 50 %.","L'entreprise perd de l'argent, car son taux de marque est inférieur à son taux de marge.","La marge a baissé de 16,7 points entre le moment de l'achat et celui de la vente.","Même marge : divisée par le coût d'achat (50 %) ou par le prix de vente HT (33,3 %)."],
+["a5","Prix d'acceptabilité","Prix d'acceptabilité calculé : 32 €. Prix pratiqué : 45 €.","Le prix dépasse ce que la majorité accepte : beaucoup le jugeront trop cher.","Le prix est idéal, car un prix élevé rassure et attire la plupart des clients visés.","L'entreprise doit baisser son coût d'achat de 13 € par produit.","Le produit sera perçu comme douteux, car il est vendu trop bon marché.","Au-dessus du prix d'acceptabilité, la part des « trop cher » augmente : on perd des acheteurs."],
+["a1","Points et pourcentages","Le taux de chômage passe de 7,5 % à 7,2 %.","Il baisse de 0,3 point, soit une baisse relative d'environ 4 %.","Il baisse de 0,3 %, une baisse quasi nulle et sans signification.","Il baisse de 4 points de pourcentage en une seule année.","Il baisse de 30 %, ce qui constitue une amélioration considérable.","Écart = 0,3 point ; variation relative = −0,3 / 7,5 = −4 %."],
+["e1","Déficit et dette","Déficit public : 5 % du PIB. Dette : 112 % du PIB. Croissance : 1 %.","Chaque déficit alourdit la dette, et 1 % de croissance ne suffit pas à réduire le ratio.","Le déficit fait baisser la dette, puisqu'il traduit une réduction des dépenses publiques de l'année.","Une dette de 112 % du PIB oblige l'État à la rembourser avant la fin de l'année.","Avec 1 % de croissance, la dette publique diminue d'elle-même chaque année.","Déficit = flux qui s'ajoute au stock de dette. La dette se rembourse sur longue durée."],
+["e1","Poids de l'État","Les dépenses publiques représentent 57 % du PIB.","Le poids de l'État dans l'économie est élevé, signe d'un État-providence étendu.","L'État produit lui-même 57 % des biens et services vendus dans le pays.","57 % des actifs du pays travaillent dans la fonction publique.","L'État se limite à ses fonctions régaliennes : police, justice, défense.","Les dépenses publiques incluent surtout la protection sociale : c'est un indicateur du poids de l'État."],
+["e3","Politique monétaire","La BCE baisse ses taux directeurs de 4 % à 2,5 % ; l'inflation est de 1,8 %.","Inflation sous l'objectif : la BCE assouplit pour soutenir crédit et activité.","La BCE veut freiner l'inflation, qui dépasse nettement son objectif de 2 %.","La BCE mène une politique budgétaire de relance en baissant les impôts des ménages.","La BCE renchérit le coût du crédit pour les ménages et les entreprises.","Taux en baisse = politique monétaire expansive, possible quand l'inflation est maîtrisée."],
+["e3","Politique contracyclique","PIB : −0,4 % puis −0,3 % sur deux trimestres. L'État augmente l'investissement public.","L'économie est en récession et l'État mène une politique budgétaire contracyclique de relance.","L'économie est en expansion et l'État cherche à freiner une surchauffe.","La BCE mène une politique monétaire restrictive pour lutter contre l'inflation.","L'État mène une politique structurelle d'offre pour réformer le marché du travail.","Deux trimestres de recul du PIB = récession. Plus de dépenses publiques = relance budgétaire."],
+["e4","Lire le Gini","Coefficient de Gini : 0,50 avant redistribution, 0,30 après.","La redistribution réduit nettement les inégalités de revenus.","Les inégalités augmentent de 0,2 point après la redistribution.","Les revenus des ménages les plus modestes ont diminué.","Le coefficient de Gini mesure ici la pauvreté absolue.","Le Gini baisse (vers 0 = égalité) : impôts et prestations resserrent les écarts."],
+["e4","Rapport interdécile","Le rapport D9/D1 passe de 5,9 avant redistribution à 3,4 après.","Le seuil des 10 % les plus aisés ne vaut plus que 3,4 fois celui des 10 % les plus modestes.","Les 10 % les plus aisés ne perçoivent plus que 3,4 % du revenu total national après la redistribution.","Le revenu des 10 % les plus modestes a baissé de 2,5 points après redistribution.","Le rapport compare le revenu moyen au revenu médian de l'ensemble des ménages.","D9/D1 compare deux seuils : il passe de 5,9 à 3,4, l'écart se resserre."],
+["e2","Taxe et externalité","Taxe carbone de 45 € la tonne ; émissions industrielles −8 % en un an.","La taxe fait payer l'externalité négative au pollueur et l'incite à émettre moins.","La taxe crée une externalité positive dont profitent les entreprises industrielles.","La baisse des émissions prouve l'existence d'une asymétrie d'information.","La taxe transforme le climat en bien privé appartenant aux industriels.","Principe pollueur-payeur : le coût social entre dans le calcul de l'entreprise."],
+["m7","Satisfaction et expérience","Après un réaménagement sensoriel, satisfaction 8,4/10 contre 7,1/10, et 2 300 avis positifs.","Le dispositif a accru la valeur perçue et la satisfaction, ce qui favorise la fidélité.","Le chiffre d'affaires a augmenté de 84 % grâce au réaménagement.","Les clients sont plus satisfaits parce que les prix ont baissé.","Le marketing sensoriel a surtout permis de réduire fortement les coûts de fonctionnement de l'enseigne.","On interprète l'indicateur de satisfaction, sans lui faire dire ce qu'il ne mesure pas (CA, prix)."],
+["m1","Exploiter une étude","Étude : 71 % des 18-25 ans aiment le concept, 62 % le jugent trop cher.","Le concept séduit mais le prix freine : il faut revoir le prix ou le modèle économique.","Le concept ne plaît pas à la cible : l'entreprise doit abandonner le projet avant son lancement.","Le prix est accepté par la majorité des 18-25 ans interrogés.","71 % des 18-25 ans vont acheter le produit dès son lancement.","Aimer un concept n'est pas l'acheter : le prix est un frein identifié par l'étude."]
+];
+
+/* ===== Le Stylo Rouge : copies à corriger [phrase, fausse ?, correction] ===== */
+const STYLO=[
+{t:"a3",n:"Bilan fonctionnel",q:"Expliquez la situation de trésorerie (FRNG 150 k€, BFR 190 k€).",s:[["Le FRNG correspond aux ressources stables moins les emplois stables.",0,""],["Ici, il s'élève à 150 k€ et finance une partie du BFR.",0,""],["Le BFR est un besoin durable, financé par les emprunts à long terme.",1,"Le BFR naît du cycle d'exploitation (stocks, créances, dettes fournisseurs)."],["La trésorerie nette est donc de +40 k€.",1,"150 − 190 = −40 k€."],["L'entreprise devra recourir à des concours bancaires à court terme.",0,""]]},
+{t:"e1",n:"Déficit et dette",q:"Distinguez déficit public et dette publique.",s:[["Le déficit public est l'écart annuel entre dépenses et recettes publiques.",0,""],["La dette publique est le stock des emprunts accumulés par les administrations.",0,""],["Le déficit est un stock, la dette est un flux.",1,"C'est l'inverse : déficit = flux, dette = stock."],["Un déficit persistant fait augmenter la dette.",0,""],["La référence européenne fixe la dette à 3 % du PIB.",1,"3 % concerne le déficit ; la référence pour la dette est 60 % du PIB."]]},
+{t:"e2",n:"Externalités et biens",q:"Pourquoi l'État intervient-il face à la pollution ?",s:[["La pollution est une externalité négative : elle nuit à des tiers sans compensation.",0,""],["Le marché produit alors trop de pollution par rapport à l'optimum social.",0,""],["L'État peut verser une subvention au pollueur pour le sanctionner.",1,"On taxe le pollueur ; la subvention sert à encourager les externalités positives."],["Le climat est un bien commun, car il est rival et excluable.",1,"Rival et excluable = bien privé. Le climat est un bien public (mondial)."],["Une taxe applique le principe pollueur-payeur.",0,""]]},
+{t:"e4",n:"Protection sociale",q:"Présentez les logiques de la protection sociale.",s:[["La logique d'assurance verse des prestations en contrepartie de cotisations.",0,""],["Le RSA relève de la logique d'assurance.",1,"Le RSA relève de l'assistance : sous condition de ressources, sans cotisation."],["La logique d'assistance cible les personnes aux ressources insuffisantes.",0,""],["La redistribution verticale va des ménages modestes vers les ménages aisés.",1,"C'est l'inverse : des aisés vers les modestes."],["La TVA, qui pèse plus sur les modestes, réduit la progressivité du système.",0,""]]},
+{t:"a5",n:"Marge, marque, coefficient",q:"Calculez et commentez la marge (coût d'achat 40 €, prix de vente HT 50 €, TVA 20 %).",s:[["La marge unitaire est de 10 €.",0,""],["Le taux de marge est de 25 %.",0,""],["Le taux de marque est aussi de 25 %.",1,"10 / 50 = 20 %."],["Le prix TTC est de 60 €.",0,""],["Le coefficient multiplicateur est de 1,25.",1,"PV TTC / coût d'achat HT = 60 / 40 = 1,5."]]},
+{t:"m4",n:"Organisation de la production",q:"Caractérisez l'organisation de production d'une usine de smartphones.",s:[["Elle produit en série des biens standardisés.",0,""],["En flux poussés, elle produit à partir des prévisions de ventes.",0,""],["Le juste-à-temps vise à augmenter les stocks pour ne jamais être en rupture.",1,"Le juste-à-temps vise des stocks réduits au minimum."],["La productivité mesure la quantité produite par facteur utilisé.",0,""],["La production à l'unité convient aux produits uniques réalisés sur commande.",0,""]]},
+{t:"m3",n:"Ciblage et gamme",q:"Analysez la stratégie d'une marque de cosmétiques qui propose trois gammes : ados, adultes, seniors.",s:[["La marque a segmenté son marché selon un critère d'âge.",0,""],["Elle mène un marketing concentré puisqu'elle vise plusieurs segments.",1,"Plusieurs segments avec une offre chacun = marketing différencié."],["Le positionnement est la place de l'offre dans l'esprit des clients face aux concurrents.",0,""],["La profondeur de gamme correspond au nombre de lignes de produits.",1,"Ça, c'est la largeur. La profondeur = références par ligne."],["Sa marque, déposée à l'INPI, constitue une ressource intangible.",0,""]]},
+{t:"e3",n:"Politique monétaire",q:"Présentez la politique monétaire de la zone euro.",s:[["La politique monétaire est conduite par la BCE.",0,""],["Son objectif principal est le plein-emploi dans chaque pays.",1,"Son objectif principal est la stabilité des prix."],["Pour freiner l'inflation, elle relève ses taux directeurs.",0,""],["Chaque État fixe librement ses propres taux directeurs.",1,"Les taux directeurs sont uniques pour toute la zone euro."],["La politique budgétaire reste nationale, mais encadrée par des règles européennes.",0,""]]},
+{t:"a2",n:"Valeur ajoutée",q:"Analysez la création de valeur (CA 800 k€, consommations intermédiaires 500 k€, salaires 180 k€).",s:[["La valeur ajoutée est de 300 k€.",0,""],["Les salaires font partie des consommations intermédiaires.",1,"Les salaires sont prélevés sur la VA, ce ne sont pas des consommations intermédiaires."],["Le taux de valeur ajoutée est de 62,5 %.",1,"300 / 800 = 37,5 %."],["La valeur ajoutée mesure le bénéfice de l'entreprise.",1,"La VA mesure la richesse créée, pas le bénéfice."],["Une partie de la valeur ajoutée rémunère les salariés.",0,""]]},
+{t:"m6",n:"Modes de vie",q:"Montrez comment les modes de vie transforment la consommation.",s:[["L'économie de la fonctionnalité consiste à vendre l'usage d'un bien.",0,""],["Le locavore privilégie les produits importés pour leur prix.",1,"Le locavore consomme des produits proches de chez lui."],["Les plateformes d'intermédiation facilitent la consommation collaborative.",0,""],["Le droit à la déconnexion protège le temps de repos des salariés.",0,""],["L'essor de la seconde main traduit une hausse de la propriété individuelle.",1,"Il traduit au contraire un attrait pour l'usage, le réemploi et la sobriété."]]}
+];
+
+/* ===== Le Duel : couples de notions confondues [tag, notion, A, B, [[élément, 0=A|1=B]]] ===== */
+const DUEL=[
+["e1","Déficit / dette","Déficit","Dette",[["Stock accumulé au fil des années",1],["Écart annuel dépenses − recettes",0],["Se mesure sur une année",0],["Se rembourse sur une longue durée",1]]],
+["e2","Bien public / bien commun","Bien public","Bien commun",[["Éclairage public",0],["Stock de poissons",1],["Défense nationale",0],["Nappe phréatique",1],["Non rival",0],["Rival mais non excluable",1]]],
+["a5","Taux de marge / taux de marque","Taux de marge","Taux de marque",[["Marge ÷ coût d'achat HT",0],["Marge ÷ prix de vente HT",1],["Le plus élevé des deux",0]]],
+["e4","Verticale / horizontale","Verticale","Horizontale",[["Impôt progressif sur le revenu",0],["Assurance maladie",1],["RSA",0],["Retraites",1],["Allocations familiales",1]]],
+["e4","Assurance / assistance","Assurance","Assistance",[["Allocation chômage (ARE)",0],["Minimum vieillesse (ASPA)",1],["Sous condition de ressources",1],["En contrepartie de cotisations",0]]],
+["m4","Flux tendus / poussés","Flux tendus","Flux poussés",[["Production à la commande",0],["Production sur prévisions",1],["Stocks importants",1],["Stocks réduits au minimum",0]]],
+["m3","Largeur / profondeur","Largeur","Profondeur",[["Nombre de lignes de produits",0],["Nombre de références d'une ligne",1]]],
+["a3","FRNG / BFR","FRNG","BFR",[["Ressources stables − emplois stables",0],["Stocks + créances − dettes fournisseurs",1],["Augmente si les clients paient plus tard",1],["Augmente après une augmentation de capital",0]]],
+["e3","Budgétaire / monétaire","Budgétaire","Monétaire",[["Taux directeurs",1],["Dépenses publiques",0],["Décidée par la BCE",1],["Votée dans la loi de finances",0]]],
+["e3","Conjoncturel / structurel","Conjoncturel","Structurel",[["Plan de relance face à une récession",0],["Réforme du marché du travail",1],["Effet à court terme",0],["Effet durable",1]]],
+["m1","Qualitative / quantitative","Qualitative","Quantitative",[["Entretiens individuels",0],["Questionnaire à 1 000 personnes",1],["Comprendre les freins d'achat",0],["Mesurer une part de marché",1]]],
+["a4","Directe / indirecte","Charge directe","Charge indirecte",[["Matière utilisée par un seul produit",0],["Loyer d'un atelier commun",1],["Répartie par une clé",1],["Affectée sans calcul",0]]],
+["m2","Tangible / intangible","Tangible","Intangible",[["Brevet",1],["Entrepôt",0],["Notoriété",1],["Robot de soudure",0]]],
+["m5","Prédictive / corrective","Maintenance prédictive","Maintenance corrective",[["Intervient après la panne",1],["Repose sur les données des capteurs",0]]],
+["e1","Gendarme / providence","État gendarme","État-providence",[["Police, justice, défense",0],["Protection sociale étendue",1],["Redistribution des revenus",1]]]
+];
+
+</script>
+<script>
+{
+/* ---------- utilitaires ---------- */
+const $=s=>document.querySelector(s);
+const rnd=(a,b)=>Math.floor(Math.random()*(b-a+1))+a;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fr=(n,d=2)=>Number(n).toLocaleString("fr-FR",{maximumFractionDigits:d});
+const r1=x=>Math.round(x*10)/10, r2=x=>Math.round(x*100)/100;
+const isEco=t=>t[0]==="e";
+
+/* ---------- répliques ---------- */
+const WRONG=["Tu as la confiance d'un influenceur et les connaissances d'un téléphone en mode avion.","Faux. Si l'ignorance était une épreuve du bac, tu aurais la mention.","Non. Ce n'est même plus une erreur, c'est une prise de position contre le programme.","Faux. Tu réponds comme tu ranges ta chambre : au hasard, en priant pour que personne ne regarde.","Raté. Tes fiches existent, j'en suis sûr. Quelque part. Encore sous plastique.","Faux. Je préférerais une copie blanche : au moins, elle ne dit rien de faux.","Non. Tu viens d'inventer une notion. C'est la seule chose originale que tu aies produite cette année.","Faux. Cette réponse a été choisie sans lire la question. Ça se voit d'ici.","Erreur. Garde ton excuse, je l'ai déjà entendue l'an dernier. L'élève a redoublé.","Faux. Ton cours t'a ghosté. Franchement, je le comprends.","Non. Il suffisait de lire la question. Juste la lire.","Faux. Tu n'as pas révisé, tu as « regardé tes notes de loin ».","Raté. Fiches surlignées en fluo de haut en bas : tout est important, donc rien n'est retenu.","Non. Une chance sur quatre, et tu as choisi l'aventure.","Faux. J'ai vu des réponses au hasard mieux argumentées.","Raté. Tu as révisé comme on fait un régime : de lundi à lundi, sans le lundi.","Faux. Tu confonds « je l'ai lu » et « je le sais ». Le jury, lui, ne confond pas."];
+const RIGHT=["Correct. Ne t'habitue pas.","Bonne réponse. Suspect. Très suspect.","Exact. Même une horloge arrêtée a raison deux fois par jour.","Juste. Le correcteur est déçu, il avait préparé une vanne.","Bien. Tu as donc ouvert ton cours au moins une fois.","Correct. Je range mon stylo rouge… pour l'instant.","Exact. Profites-en, ça ne durera pas.","Bonne réponse. Tu as un voisin, ou c'est vraiment toi ?","Juste. Le jury hausse un sourcil, impressionné malgré lui.","Exact. J'avais parié contre toi. J'ai perdu.","Bien joué. Ce sera tout pour les compliments du jour."];
+const LATE=["Temps écoulé. Comme tes chances, si tu continues.","Trop tard. Le jour J, la copie se ramasse aussi à l'heure.","Fin du chrono. Tu réfléchissais ou tu faisais une sieste ?","Le temps est écoulé. Silence gênant dans la salle."];
+const NOTIFS=[["Parcoursup","« On en reparle l'année prochaine ? »"],["Ton canapé","« Reviens, on était bien. »"],["Pronote","Nouvelle note disponible. Courage."],["Ta calculatrice","a quitté le groupe."],["Le programme officiel","a vu ton message. Vu à 23 h 47."],["Rappel","Les EDS, c'est la semaine prochaine. Pas l'année prochaine."],["Ton cours de MSGN","« Tu te souviens de moi ? »"],["Le correcteur","a aimé ton erreur."],["Ton prof d'éco-gestion","est en train d'écrire…"],["Ton cours d'éco","« On s'est vus en septembre, non ? »"]];
+const CONF=[[20,"Lucide. C'est déjà ça."],[50,"Prudent. Voyons si c'est mérité."],[80,"Optimiste. On va vérifier ça de très près."],[95,"Tu te crois prêt. Tout le monde se croit prêt. Les statistiques du bac disent autre chose."],[100,"100 % ? Même le correcteur ne se met pas 100 %. Je sors le stylo rouge neuf."]];
+
+/* ---------- état ---------- */
+const ROUNDS=[
+{id:"qcm",name:"Le Couloir de la Honte",how:"12 QCM chronométrés, 25 secondes chacun. Deux jokers pourris à disposition."},
+{id:"duel",name:"Le Duel",how:"45 secondes. Des notions que tout le monde confond, deux boutons, aucune pitié. Une erreur coûte un demi-point."},
+{id:"vf",name:"Le Détecteur de Bobards",how:"10 affirmations. Vrai ou faux, et tu mises 1 à 3 points sur ta certitude. Mise perdue si tu te trompes."},
+{id:"calc",name:"La Calculette de la Vérité",how:"6 calculs aux données tirées au hasard. Réponds avec des chiffres, la virgule est acceptée."},
+{id:"interp",name:"Interprète ou dégage",how:"6 résultats chiffrés. Au bac, le calcul rapporte peu : c'est l'interprétation qui paie. Choisis la bonne phrase."},
+{id:"match",name:"Le Mariage Forcé",how:"6 notions, 6 définitions. Relie tout puis vérifie : on te dit combien d'erreurs, jamais lesquelles. 3 tentatives."},
+{id:"tri",name:"Le Tri Sélectif",how:"3 séries à classer. Même règle : 3 tentatives, aucun indice sur ce qui cloche."},
+{id:"stylo",name:"Le Stylo Rouge",how:"2 copies d'élèves. Touche chaque phrase fausse. Le nombre d'erreurs par copie est inconnu. 3 tentatives."},
+{id:"proces",name:"Le Procès de la Méthode",how:"2 mini-dossiers. Range chaque morceau de réponse dans la bonne étape (QNAC en MSGN, ARC en éco) ou à la poubelle."}];
+let S={};
+const ok=t=>S.subj==="all"||(S.subj==="eco")===isEco(t);
+function stat(tag,notion,good,w=1){const T=S.stats[tag]||(S.stats[tag]={n:0,c:0,notions:{}});T.n+=w;T.c+=good*w;if(good<1){const k=T.notions[notion]||(T.notions[notion]={miss:0});k.miss+=w*(1-good)}}
+function addPts(p,m){S.pts+=p;S.max+=m;gauge()}
+
+/* ---------- son ---------- */
+let AC=null,muted=false;
+function beep(kind){if(muted)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const seq={ok:[[660,.08],[880,.12]],ko:[[180,.25],[140,.3]],tick:[[1200,.03]],fan:[[523,.1],[659,.1],[784,.1],[1046,.25]],sad:[[392,.2],[370,.2],[349,.2],[330,.45]]}[kind];let t=AC.currentTime;seq.forEach(([f,d])=>{const o=AC.createOscillator(),g=AC.createGain();o.type=kind==="ko"||kind==="sad"?"sawtooth":"triangle";o.frequency.value=f;g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g).connect(AC.destination);o.start(t);o.stop(t+d);t+=d})}catch(e){}}
+
+/* ---------- correcteur ---------- */
+const MOODS={neutral:{b:"M62 52 L88 50 M112 50 L138 52",m:"M80 128 Q100 130 120 128"},smug:{b:"M62 50 L88 54 M112 47 L138 44",m:"M80 126 Q104 136 122 122"},angry:{b:"M62 44 L90 56 M110 56 L138 44",m:"M78 134 Q100 118 122 134"},shocked:{b:"M62 42 Q75 36 88 42 M112 42 Q125 36 138 42",m:"M90 126 Q100 144 110 126 Q100 118 90 126"},happy:{b:"M62 48 Q75 42 88 48 M112 48 Q125 42 138 48",m:"M78 122 Q100 146 122 122"}};
+function say(txt,mood="neutral"){const b=$("#bubble");b.textContent=txt;b.classList.remove("pop");void b.offsetWidth;b.classList.add("pop");const m=MOODS[mood];$("#brows").setAttribute("d",m.b);$("#mouth").setAttribute("d",m.m);$("#prof").dataset.mood=mood}
+function notif(){if(Math.random()>.35)return;const [a,b]=pick(NOTIFS);const n=document.createElement("div");n.className="notif";n.innerHTML=`<b>${esc(a)}</b> ${esc(b)}`;const box=$("#notifs");while(box.children.length>=2)box.firstChild.remove();box.appendChild(n);setTimeout(()=>n.remove(),4200)}
+function gauge(){const p=S.max?Math.round(S.pts/S.max*100):0;$("#gfill").style.width=p+"%";$("#gval").textContent=S.max?p+" %":"—";$("#gfill").dataset.lvl=p<40?"bad":p<70?"mid":"good"}
+function verdictLine(good,tag,ms){
+  if(good===1){S.ko=0;S.okS=(S.okS||0)+1;beep("ok");say(S.okS>=3&&S.okS%3===0?pick(STREAK):pick(RIGHT),Math.random()<.5?"smug":"happy");return}
+  S.okS=0;S.ko=(S.ko||0)+1;beep("ko");notif();
+  let l;if(ms!=null&&ms<2500)l=pick(FAST);else if(S.ko>=3)l=pick(ESCAL);else if(tag&&ROAST[tag]&&Math.random()<.65)l=pick(ROAST[tag]);else l=pick(WRONG);
+  say(l,S.ko>=3?"shocked":"angry")}
+
+/* ---------- écrans ---------- */
+function show(id){document.querySelectorAll(".screen").forEach(s=>s.hidden=s.id!==id);window.scrollTo(0,0)}
+const stage=()=>$("#stage");
+function header(){const r=ROUNDS.find(x=>x.id===S.rounds[S.ri]);$("#rname").textContent=r.name;$("#rstep").textContent=`Épreuve ${S.ri+1} / ${S.rounds.length}`}
+
+function start(){
+  const name=$("#pname").value.trim()||"Candidat anonyme";
+  const subj=document.querySelector("input[name=subj]:checked").value;
+  const mode=document.querySelector("input[name=mode]:checked").value;
+  let rounds=ROUNDS.map(r=>r.id);
+  if(mode==="carte"){rounds=[...document.querySelectorAll(".pick input:checked")].map(i=>i.value);if(!rounds.length){$("#herr").textContent="Choisis au moins une épreuve. Même le correcteur a besoin de travailler.";return}}
+  S={name,subj,conf:+$("#conf").value,rounds,ri:0,pts:0,max:0,stats:{},log:[],rs:{},jok:{fifty:1,ia:1},ko:0,okS:0};
+  show("game");gauge();intro();
+}
+function intro(){
+  header();const r=ROUNDS.find(x=>x.id===S.rounds[S.ri]);
+  stage().innerHTML=`<div class="card intro"><p class="kick">Épreuve ${S.ri+1}</p><h2>${esc(r.name)}</h2><p>${esc(r.how)}</p><button class="btn big" id="go">C'est parti</button></div>`;
+  say(S.ri===0?`Bonjour ${S.name}. Tu t'estimes prêt à ${S.conf} %. On va voir ça.`:pick(["Épreuve suivante. Respire, ça ne t'aidera pas, mais ça occupe.","On continue. Ton indice de préparation espère encore un miracle.","Nouvelle épreuve, nouvelles occasions de me décevoir. Tu les saisis toutes.","On change de terrain. Tes lacunes, elles, te suivent partout."]),"smug");
+  $("#go").onclick=()=>({qcm:()=>runChoice(QCM,12,25,true),interp:()=>runChoice(INTERP,6,40,false),duel:runDuel,vf:runVF,calc:runCalc,match:runMatch,tri:runTri,stylo:runStylo,proces:runProces})[r.id]();
+}
+function endRound(score,comment){
+  S.rs[S.rounds[S.ri]]=score;const p=Math.round(score*100);
+  const txt=p<40?pick(["Bilan : catastrophique. Mais avec constance.","Cette épreuve restera dans les annales. Pas pour les bonnes raisons.","Score indigne. Le correcteur a dû s'asseoir."]):p<70?pick(["Moyen. Comme une cantine un jeudi.","Pas nul, pas bon. Le purgatoire des copies.","Correct… si l'on n'est pas très exigeant. Je le suis."]):pick(["Bien. Agaçant, mais bien.","Score honorable. Je vais devoir trouver autre chose à critiquer.","Joli. Je n'ai rien à redire, et ça m'énerve."]);
+  say(comment||txt,p<40?"angry":p<70?"neutral":"smug");
+  const last=S.ri===S.rounds.length-1;
+  stage().innerHTML=`<div class="card intro"><p class="kick">Fin de l'épreuve</p><div class="score" data-lvl="${p<40?"bad":p<70?"mid":"good"}">${p} %</div><p>${esc(txt)}</p><button class="btn big" id="nx">${last?"Le verdict":"Épreuve suivante"}</button></div>`;
+  $("#nx").onclick=()=>{if(last)verdict();else{S.ri++;intro()}};
+  p<40?beep("sad"):beep("fan");
+}
+
+/* ---------- 1. QCM ---------- */
+function runChoice(BANK,N,SEC,JOK){
+  const pool=shuffle(BANK.filter(q=>ok(q[0]))).slice(0,N);let i=0,got=0,timer=null;
+  const next=()=>{
+    if(i>=pool.length){endRound(got/pool.length);return}
+    const q=pool[i];const opts=shuffle([0,1,2,3]);let left=SEC,done=false;const t0=Date.now();const isI=BANK===INTERP;
+    stage().innerHTML=`<div class="card"><div class="qhead"><span class="tag">${esc(TAGS[q[0]])}</span><span class="cnt">${i+1} / ${pool.length}</span></div>
+    <div class="timer"><i id="tbar"></i></div>${isI?`<div class="doc"><b>Le résultat</b><p>${esc(q[2])}</p></div><h3>Quelle interprétation mérite les points ?</h3>`:`<h3>${esc(q[2])}</h3>`}
+    <div class="opts">${opts.map((o,k)=>`<button class="opt" data-o="${o}"><b>${"ABCD"[k]}</b>${esc(q[3+o])}</button>`).join("")}</div>
+    ${JOK?`<div class="jokers"><button class="jk" id="j50" ${S.jok.fifty?"":"disabled"}>Joker 50/50</button><button class="jk" id="jia" ${S.jok.ia?"":"disabled"}>Joker « Demander à l'IA »</button></div>`:""}<div id="fb"></div></div>`;
+    const finish=(o)=>{if(done)return;done=true;clearInterval(timer);const good=o===0?1:0;got+=good;addPts(good,1);stat(q[0],q[1],good);
+      document.querySelectorAll(".opt").forEach(b=>{b.disabled=true;const v=+b.dataset.o;if(v===0)b.classList.add("good");else if(v===o)b.classList.add("bad")});
+      if(o===-1){S.ko++;S.okS=0;beep("ko");say(pick(LATE),"angry");notif()}else verdictLine(good,q[0],Date.now()-t0);
+      if(!good)S.log.push({tag:q[0],q:q[2],a:q[3],e:q[7]});
+      $("#fb").innerHTML=`<div class="corr ${good?"ok":"ko"}"><b>${good?"Bonne réponse.":"La bonne réponse : "+esc(q[3])}</b><p>${esc(q[7])}</p><button class="btn" id="nq">Question suivante</button></div>`;$("#nq").onclick=()=>{i++;next()}};
+    document.querySelectorAll(".opt").forEach(b=>b.onclick=()=>finish(+b.dataset.o));
+    if(JOK){$("#j50").onclick=()=>{S.jok.fifty=0;$("#j50").disabled=true;const bad=shuffle([...document.querySelectorAll(".opt")].filter(b=>b.dataset.o!=="0")).slice(0,2);bad.forEach(b=>{b.disabled=true;b.classList.add("gone")});say("Je t'enlève deux mauvaises réponses. Le jour J, personne ne fera ça pour toi.","smug")};
+    $("#jia").onclick=()=>{S.jok.ia=0;$("#jia").disabled=true;const right=Math.random()<.65;const o=right?0:pick([1,2,3]);const k=opts.indexOf(o);say(`L'IA est formelle, sûre à 100 % : c'est la réponse ${"ABCD"[k]}. Elle a raison environ deux fois sur trois. Et elle ne passera pas l'EDS à ta place.`,"smug")}};
+    timer=setInterval(()=>{left--;const t=$("#tbar");if(t)t.style.width=(left/SEC*100)+"%";if(left<=5&&left>0)beep("tick");if(left<=0)finish(-1)},1000);
+  };next();
+}
+
+/* ---------- 2. Vrai / faux avec mise ---------- */
+function runVF(){
+  const pool=shuffle(VF.filter(q=>ok(q[0]))).slice(0,10);let i=0,pts=0;
+  const next=()=>{
+    if(i>=pool.length){endRound(Math.max(0,pts)/(3*pool.length));return}
+    const q=pool[i];let stake=0;
+    stage().innerHTML=`<div class="card"><div class="qhead"><span class="tag">${esc(TAGS[q[0]])}</span><span class="cnt">${i+1} / ${pool.length} · cagnotte ${pts} pt</span></div>
+    <h3 class="claim">« ${esc(q[2])} »</h3><p class="lbl">1. Combien mises-tu sur ta réponse ?</p>
+    <div class="stakes">${[1,2,3].map(s=>`<button class="stake" data-s="${s}">${s} pt${s>1?"s":""}<small>${["Je doute","Plutôt sûr","Je mise ma dignité"][s-1]}</small></button>`).join("")}</div>
+    <p class="lbl">2. Ton verdict</p><div class="tf"><button class="btn tfb" data-v="1" disabled>Vrai</button><button class="btn tfb" data-v="0" disabled>Faux</button></div><div id="fb"></div></div>`;
+    document.querySelectorAll(".stake").forEach(b=>b.onclick=()=>{stake=+b.dataset.s;document.querySelectorAll(".stake").forEach(x=>x.classList.toggle("on",x===b));document.querySelectorAll(".tfb").forEach(x=>x.disabled=false)});
+    document.querySelectorAll(".tfb").forEach(b=>b.onclick=()=>{
+      const good=(b.dataset.v==="1")===q[3]?1:0;pts+=good?stake:-stake;addPts(good?stake:0,3);stat(q[0],q[1],good);
+      document.querySelectorAll(".tfb,.stake").forEach(x=>x.disabled=true);b.classList.add(good?"good":"bad");
+      if(good){verdictLine(1);if(stake===1)say("Juste, mais misé 1 point. Tu savais, et tu n'osais pas. C'est presque pire.","smug")}else if(stake===3){S.ko++;S.okS=0;beep("ko");notif();say(pick(["Trois points misés sur une réponse fausse. Tu as parié ta dignité. Je la garde en souvenir.","Mise maximale, réponse fausse. Le courage sans le savoir, ça s'appelle de l'inconscience.","Tu étais « sûr à 100 % ». Ton 100 % vaut zéro."]),"shocked")}else verdictLine(0,q[0]);
+      if(!good)S.log.push({tag:q[0],q:q[2],a:q[3]?"Vrai":"Faux",e:q[4]});
+      $("#fb").innerHTML=`<div class="corr ${good?"ok":"ko"}"><b>${q[3]?"VRAI":"FAUX"} · ${good?"+":"−"}${stake} pt</b><p>${esc(q[4])}</p><button class="btn" id="nq">Affirmation suivante</button></div>`;$("#nq").onclick=()=>{i++;next()}});
+  };next();
+}
+
+/* ---------- 3. Calculs générés ---------- */
+const ORGS=["Pixelia Studio","Brindille","Kapsul","Fraîch'Box","Maison Ondine","VéloNova","Nébula Games","Atelier Sorgho"];
+const GEN=[
+()=>{const v0=rnd(120,900),r=pick([-28,-17,-9,-4,6,12,18,27,35,42])+rnd(0,9)/10,v1=Math.round(v0*(1+r/100));const a=r1((v1-v0)/v0*100);return{t:"a1",n:"Taux d'évolution",q:`Le chiffre d'affaires de ${pick(ORGS)} passe de ${fr(v0)} k€ à ${fr(v1)} k€. Calcule le taux d'évolution, en %, arrondi au dixième (avec le signe s'il baisse).`,a,u:"%",tol:.15,e:`(${fr(v1)} − ${fr(v0)}) / ${fr(v0)} × 100 = ${fr(a,1)} %`}},
+()=>{const p=rnd(20,200),h=pick([5,10,15,20,25]),b=pick([5,10,20,30]);const a=r2(p*(1+h/100)*(1-b/100));return{t:"a1",n:"Taux successifs",q:`Un article à ${fr(p)} € subit une hausse de ${h} % puis une baisse de ${b} %. Quel est son prix final, en €, au centime ?`,a,u:"€",tol:.02,e:`Coefficient global = ${fr(1+h/100)} × ${fr(1-b/100)} = ${fr((1+h/100)*(1-b/100),4)}. Prix final = ${fr(p)} × ${fr((1+h/100)*(1-b/100),4)} = ${fr(a)} €. Les taux ne s'additionnent pas.`}},
+()=>{const ca=rnd(30,90)*10,ach=Math.round(ca*rnd(25,45)/100),se=Math.round(ca*rnd(8,18)/100),pe=Math.round(ca*rnd(15,30)/100);const va=ca-ach-se;const asks=Math.random()<.5;const a=asks?va:r1(va/ca*100);
+return{t:"a2",n:asks?"Valeur ajoutée":"Taux de valeur ajoutée",q:`${pick(ORGS)} : chiffre d'affaires ${fr(ca)} k€ ; achats consommés ${fr(ach)} k€ ; services extérieurs ${fr(se)} k€ ; charges de personnel ${fr(pe)} k€. ${asks?"Calcule la valeur ajoutée, en k€.":"Calcule le taux de valeur ajoutée, en %, arrondi au dixième."}`,a,u:asks?"k€":"%",tol:asks?.5:.15,e:`VA = ${fr(ca)} − ${fr(ach)} − ${fr(se)} = ${fr(va)} k€ (les charges de personnel ne sont PAS des consommations intermédiaires).${asks?"":` Taux de VA = ${fr(va)} / ${fr(ca)} × 100 = ${fr(a,1)} %.`}`}},
+()=>{const es=rnd(30,70)*10,rs=es+rnd(-6,18)*10,st=rnd(6,20)*10,cr=rnd(8,25)*10,df=rnd(5,18)*10;const frng=rs-es,bfr=st+cr-df,tn=frng-bfr;const w=pick(["FRNG","BFR","TN"]);const a={FRNG:frng,BFR:bfr,TN:tn}[w];
+return{t:"a3",n:w==="TN"?"Trésorerie nette":w,q:`Bilan fonctionnel simplifié (k€) : ressources stables ${fr(rs)} ; emplois stables ${fr(es)} ; stocks ${fr(st)} ; créances clients ${fr(cr)} ; dettes fournisseurs ${fr(df)}. Calcule ${w==="TN"?"la trésorerie nette":"le "+w}, en k€ (avec le signe s'il est négatif).`,a,u:"k€",tol:.5,e:`FRNG = ${fr(rs)} − ${fr(es)} = ${fr(frng)} ; BFR = ${fr(st)} + ${fr(cr)} − ${fr(df)} = ${fr(bfr)} ; TN = FRNG − BFR = ${fr(tn)} k€.${tn<0?" Trésorerie négative : le FRNG ne couvre pas le BFR.":""}`}},
+()=>{const q=rnd(5,20)*100,m=rnd(8,30),mo=rnd(5,20),ind=rnd(10,60)*1000;const a=r2(m+mo+ind/q);return{t:"a4",n:"Coût complet",q:`${pick(ORGS)} fabrique ${fr(q)} unités. Par unité : matières ${m} €, main-d'œuvre directe ${mo} €. Charges indirectes imputées au produit : ${fr(ind)} €. Quel est le coût complet unitaire, en € au centime ?`,a,u:"€",tol:.02,e:`Coût unitaire = ${m} + ${mo} + ${fr(ind)} / ${fr(q)} = ${fr(a)} €`}},
+()=>{const ca=rnd(40,120)*1000,cv=Math.round(ca*rnd(40,65)/100),cf=rnd(5,25)*1000,cc=rnd(10,40)*1000;const a=ca-cv-cf;return{t:"a4",n:"Marge sur coût spécifique",q:`Produit « ${pick(["Nova","Zéphyr","Orbit","Lagon"])} » : CA ${fr(ca)} € ; charges variables ${fr(cv)} € ; charges fixes spécifiques ${fr(cf)} €. Charges communes de l'entreprise : ${fr(cc)} €. Calcule la marge sur coût spécifique, en €.`,a,u:"€",tol:.5,e:`MCS = ${fr(ca)} − ${fr(cv)} − ${fr(cf)} = ${fr(a)} €. Les charges communes ne s'imputent pas au produit : c'est la MCS qui doit les couvrir.`}},
+()=>{const c=rnd(10,80),t=pick([20,25,30,40,50,60]);const ht=c*(1+t/100);const asks=Math.random()<.5;const a=asks?r2(ht*1.2):r1((ht-c)/ht*100);
+return{t:"a5",n:asks?"Prix TTC":"Taux de marque",q:`Coût d'achat HT : ${c} €. Taux de marge : ${t} %. TVA : 20 %. ${asks?"Calcule le prix de vente TTC, en € au centime.":"Calcule le taux de marque, en %, arrondi au dixième."}`,a,u:asks?"€":"%",tol:asks?.02:.15,e:`PV HT = ${c} × ${fr(1+t/100)} = ${fr(ht)} €. ${asks?`PV TTC = ${fr(ht)} × 1,2 = ${fr(a)} €.`:`Marge = ${fr(ht-c)} € ; taux de marque = ${fr(ht-c)} / ${fr(ht)} × 100 = ${fr(a,1)} % (plus faible que le taux de marge).`}`}},
+()=>{const ps=[rnd(15,20),rnd(22,28),rnd(30,36),rnd(38,45)];const tc=[rnd(2,8),rnd(12,20),rnd(28,38),rnd(55,70)],tb=[rnd(40,55),rnd(18,26),rnd(5,10),rnd(1,4)];const acc=ps.map((p,i)=>100-tc[i]-tb[i]);const best=acc.indexOf(Math.max(...acc));if(acc.filter(x=>x===acc[best]).length>1)return GEN[7]();
+return{t:"a5",n:"Prix d'acceptabilité",q:`Enquête de prix (% des sondés) :<table class="mini"><tr><th>Prix</th>${ps.map(p=>`<td>${p} €</td>`).join("")}</tr><tr><th>« Trop cher »</th>${tc.map(x=>`<td>${x} %</td>`).join("")}</tr><tr><th>« Trop bon marché, douteux »</th>${tb.map(x=>`<td>${x} %</td>`).join("")}</tr></table>Quel est le prix d'acceptabilité, en € ?`,a:ps[best],u:"€",tol:0,e:`Acheteurs potentiels = 100 − trop cher − trop bon marché : ${ps.map((p,i)=>`${p} € → ${acc[i]} %`).join(" ; ")}. Le maximum est à ${ps[best]} €.`}},
+()=>{const pt=pick([24,30,36,48,60,72]),m=pick([20,25,30,40]);const ht=pt/1.2;const a=r2(ht*(1-m/100));return{t:"a5",n:"Coût cible",q:`Le marché accepte un prix de ${pt} € TTC (TVA 20 %). L'entreprise veut un taux de marque de ${m} %. Quel coût cible ne doit-elle pas dépasser, en € au centime ?`,a,u:"€",tol:.02,e:`PV HT = ${pt} / 1,2 = ${fr(ht)} € ; marge = ${m} % × ${fr(ht)} ; coût cible = ${fr(ht)} × ${fr(1-m/100)} = ${fr(a)} €.`}},
+()=>{const pib=rnd(2700,3100),rec=rnd(1450,1600),dep=rec+rnd(80,190);const a=r1((dep-rec)/pib*100);return{t:"e1",n:"Déficit / dette",q:`Pays fictif : PIB ${fr(pib)} Md€ ; recettes publiques ${fr(rec)} Md€ ; dépenses publiques ${fr(dep)} Md€. Calcule le déficit public en % du PIB (nombre positif, arrondi au dixième).`,a,u:"%",tol:.15,e:`Déficit = ${fr(dep)} − ${fr(rec)} = ${fr(dep-rec)} Md€ ; ${fr(dep-rec)} / ${fr(pib)} × 100 = ${fr(a,1)} % du PIB, ${a>3?"au-dessus":"en dessous"} de la référence européenne de 3 %. C'est un flux : il vient grossir la dette, qui est un stock.`}},
+()=>{const pib=rnd(2700,3100),d=rnd(2400,3600);const a=r1(d/pib*100);return{t:"e3",n:"Critères européens",q:`Pays fictif : dette publique ${fr(d)} Md€ ; PIB ${fr(pib)} Md€. Calcule le ratio dette / PIB, en %, arrondi au dixième.`,a,u:"%",tol:.15,e:`${fr(d)} / ${fr(pib)} × 100 = ${fr(a,1)} % du PIB, à comparer à la référence européenne de 60 %.`}},
+()=>{const pib=rnd(2700,3100),imp=rnd(700,850),cot=rnd(500,600);const a=r1((imp+cot)/pib*100);return{t:"e4",n:"Prélèvements obligatoires",q:`Pays fictif : impôts ${fr(imp)} Md€ ; cotisations sociales ${fr(cot)} Md€ ; emprunts nouveaux ${fr(rnd(120,200))} Md€ ; PIB ${fr(pib)} Md€. Calcule le taux de prélèvements obligatoires, en %, arrondi au dixième.`,a,u:"%",tol:.15,e:`PO = impôts + cotisations = ${fr(imp+cot)} Md€ (l'emprunt n'est pas un prélèvement obligatoire). Taux = ${fr(imp+cot)} / ${fr(pib)} × 100 = ${fr(a,1)} %.`}}];
+function runCalc(){
+  const gens=shuffle(GEN.map((g,i)=>i).filter(i=>ok(GEN[i]().t))).slice(0,6).map(i=>GEN[i]());let i=0,got=0;
+  const next=()=>{
+    if(i>=gens.length){endRound(got/gens.length);return}
+    const c=gens[i];
+    stage().innerHTML=`<div class="card"><div class="qhead"><span class="tag">${esc(TAGS[c.t])}</span><span class="cnt">${i+1} / ${gens.length}</span></div>
+    <div class="calcq">${c.q}</div><form id="cf" class="cin"><input id="cv" inputmode="decimal" autocomplete="off" placeholder="Ta réponse" aria-label="Ta réponse"><span class="unit">${esc(c.u)}</span><button class="btn">Valider</button></form><div id="fb"></div></div>`;
+    $("#cv").focus();
+    $("#cf").onsubmit=e=>{e.preventDefault();const raw=$("#cv").value.replace(/\s|€|%|k|Md/g,"").replace(",",".").replace("−","-");if(raw===""||isNaN(+raw)){say("Une réponse, c'est des chiffres. Pas un soupir.","angry");return}
+      const good=Math.abs(+raw-c.a)<=c.tol+1e-9?1:0;got+=good;addPts(good,1);stat(c.t,c.n,good);$("#cv").disabled=true;$("#cf button").disabled=true;
+      if(good)verdictLine(1);else if(Math.random()<.4){S.ko++;S.okS=0;beep("ko");notif();say(pick(["Ta calculatrice porte plainte pour usage abusif.","Le calcul, c'est comme le sport : on voit tout de suite qui n'en fait jamais.","Tu avais les données, la formule et du temps. Il ne manquait que toi.","Au bac, ce résultat s'appelle « points envolés »."]),"shocked")}else verdictLine(0,c.t);
+      if(!good)S.log.push({tag:c.t,q:c.q.replace(/<[^>]+>/g," "),a:fr(c.a)+" "+c.u,e:c.e});
+      $("#fb").innerHTML=`<div class="corr ${good?"ok":"ko"}"><b>Réponse attendue : ${fr(c.a)} ${esc(c.u)}</b><p>${esc(c.e)}</p><button class="btn" id="nq">Calcul suivant</button></div>`;$("#nq").onclick=()=>{i++;next()}};
+  };next();
+}
+
+/* ---------- moteur « vérifier à la fin » (association, tri, procès) ---------- */
+function attemptScore(att,frac){return att===1?1:att===2?.7:att===3?.4:frac*.3}
+function checkLoop({count,errors,onDone,fail}){
+  let att=0;
+  return ()=>{att++;const err=errors();const box=$("#fb");
+    if(err===0){beep("fan");say(att===1?"Tout est bon du premier coup. Tu as triché, avoue.":"Tout est bon. Il t'a fallu "+att+" essais, mais bon.","smug");box.innerHTML=`<div class="corr ok"><b>Tout est bon.</b><button class="btn" id="nq">Continuer</button></div>`;$("#nq").onclick=()=>onDone(attemptScore(att,1),0);return}
+    beep("ko");notif();
+    if(att>=3){say(fail,"angry");box.innerHTML=`<div class="corr ko"><b>${err} erreur${err>1?"s":""} encore. Fin des tentatives.</b><p>Pas de correction ici : tu retrouveras la notion dans ton plan de révision, à la fin.</p><button class="btn" id="nq">Continuer, la tête basse</button></div>`;$("#nq").onclick=()=>onDone(attemptScore(4,(count-err)/count),err);return}
+    say(`${err} erreur${err>1?"s":""}. Je ne dirai pas lesquelles. Il te reste ${3-att} tentative${3-att>1?"s":""}.`,"angry");
+    box.innerHTML=`<div class="corr ko"><b>${err} erreur${err>1?"s":""} sur ${count}.</b><p>Corrige et vérifie à nouveau. Tentative ${att} sur 3.</p></div>`};
+}
+
+/* ---------- 4. Association ---------- */
+function runMatch(){
+  let pool=shuffle(MATCH.filter(m=>ok(m[0])));const used=new Set(),set=[];for(const m of pool){if(set.length===6)break;if(!used.has(m[1])){used.add(m[1]);set.push(m)}}
+  const right=shuffle(set.map((m,i)=>i));const link={};let sel=null;const COL=["#d81e1e","#1f3fbf","#0f8a5f","#b5651d","#7a3fbf","#0e7c86"];
+  stage().innerHTML=`<div class="card"><div class="qhead"><span class="tag">Notions et définitions</span><span class="cnt">touche une notion, puis sa définition</span></div>
+  <div class="match"><div class="col">${set.map((m,i)=>`<button class="mL" data-i="${i}"><span class="dot"></span>${esc(m[1])}</button>`).join("")}</div>
+  <div class="col">${right.map(j=>`<button class="mR" data-j="${j}"><span class="dot"></span>${esc(set[j][2])}</button>`).join("")}</div></div>
+  <button class="btn big" id="chk" disabled>Vérifier</button><div id="fb"></div></div>`;
+  const paint=()=>{document.querySelectorAll(".mL").forEach(b=>{const i=+b.dataset.i;b.classList.toggle("sel",sel===i);b.style.setProperty("--c",link[i]!=null?COL[i]:"transparent");b.classList.toggle("linked",link[i]!=null)});
+    document.querySelectorAll(".mR").forEach(b=>{const j=+b.dataset.j;const i=Object.keys(link).find(k=>link[k]===j);b.style.setProperty("--c",i!=null?COL[i]:"transparent");b.classList.toggle("linked",i!=null)});
+    $("#chk").disabled=Object.keys(link).length<set.length};
+  document.querySelectorAll(".mL").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;if(link[i]!=null&&sel!==i){delete link[i]}sel=sel===i?null:i;paint()});
+  document.querySelectorAll(".mR").forEach(b=>b.onclick=()=>{if(sel==null){say("D'abord une notion à gauche. Puis sa définition. C'est ça, la méthode.","neutral");return}const j=+b.dataset.j;for(const k in link)if(link[k]===j)delete link[k];link[sel]=j;sel=null;paint()});
+  say("Six notions, six définitions. Un mariage arrangé, en somme.","smug");
+  $("#chk").onclick=checkLoop({count:set.length,errors:()=>set.filter((m,i)=>link[i]!==i).length,fail:"Trois essais et toujours des couples mal assortis. Le divorce est prononcé.",
+    onDone:(sc,err)=>{addPts(sc*6,6);set.forEach((m,i)=>stat(m[0],"Définition : "+m[1],link[i]===i?1:0));endRound(sc)}});
+}
+
+/* ---------- 5. Tri ---------- */
+function runTri(){
+  const sets=shuffle(TRI.filter(s=>ok(s.t))).slice(0,3);let k=0;const scores=[];
+  const next=()=>{
+    if(k>=sets.length){endRound(scores.reduce((a,b)=>a+b,0)/scores.length);return}
+    const s=sets[k];const items=shuffle(s.items);const ans={};
+    stage().innerHTML=`<div class="card"><div class="qhead"><span class="tag">${esc(TAGS[s.t])}</span><span class="cnt">série ${k+1} / ${sets.length}</span></div><h3>${esc(s.title)}</h3>
+    <div class="tri">${items.map((it,i)=>`<div class="trow"><span class="tlab">${esc(it[0])}</span><div class="seg">${s.cats.map((c,ci)=>`<button data-i="${i}" data-c="${ci}">${esc(c)}</button>`).join("")}</div></div>`).join("")}</div>
+    <button class="btn big" id="chk" disabled>Vérifier</button><div id="fb"></div></div>`;
+    document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[i]=+b.dataset.c;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#chk").disabled=Object.keys(ans).length<items.length});
+    say(pick(["Un tri sélectif. Contrairement à tes révisions, ici rien ne part à la poubelle au hasard.","Range tout. Comme ta chambre, mais en réussi.","Classe chaque élément. Le correcteur compte les erreurs, en silence."]),"neutral");
+    $("#chk").onclick=checkLoop({count:items.length,errors:()=>items.filter((it,i)=>ans[i]!==it[1]).length,fail:"Trois essais. Ce tri n'est pas sélectif, il est aléatoire.",
+      onDone:(sc,err)=>{scores.push(sc);addPts(sc*items.length,items.length);stat(s.t,s.n,sc,items.length/3);k++;next()}});
+  };next();
+}
+
+/* ---------- 6. Procès de la méthode ---------- */
+function runProces(){
+  const cases=shuffle(PROCES.filter(c=>ok(c.t))).slice(0,2);let k=0;const scores=[];
+  const next=()=>{
+    if(k>=cases.length){endRound(scores.reduce((a,b)=>a+b,0)/scores.length);return}
+    const c=cases[k];const fr_=shuffle(c.fr);const cats=METH[c.m];const ans={};
+    stage().innerHTML=`<div class="card"><div class="qhead"><span class="tag">${esc(TAGS[c.t])}</span><span class="cnt">méthode ${c.m} · dossier ${k+1} / ${cases.length}</span></div>
+    <div class="doc"><b>${esc(c.org)}</b><p>${esc(c.doc)}</p></div><h3>Question : ${esc(c.q)}</h3>
+    <p class="lbl">Range chaque morceau dans la bonne étape. Chaque étape sert une seule fois.</p>
+    <div class="tri">${fr_.map((f,i)=>`<div class="trow col1"><span class="tlab">${esc(f[0])}</span><div class="seg">${cats.map((x,ci)=>`<button data-i="${i}" data-c="${ci}">${esc(x)}</button>`).join("")}</div></div>`).join("")}</div>
+    <button class="btn big" id="chk" disabled>Vérifier</button><div id="fb"></div></div>`;
+    document.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;ans[i]=+b.dataset.c;b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));$("#chk").disabled=Object.keys(ans).length<fr_.length});
+    say(c.m==="QNAC"?"Qualifier, Notion, Appui, Conclusion. Et une phrase de remplissage s'est glissée dedans. Comme dans tes copies.":"Affirmer, Référencer, Conclure. Et un intrus, comme dans tes copies.","smug");
+    $("#chk").onclick=checkLoop({count:fr_.length,errors:()=>fr_.filter((f,i)=>ans[i]!==f[1]).length,fail:"Trois essais. Ta méthode a été condamnée par contumace.",
+      onDone:(sc)=>{scores.push(sc);addPts(sc*fr_.length,fr_.length);stat(c.t,"Méthode "+c.m+" (réponse rédigée)",sc,1.5);k++;next()}});
+  };next();
+}
+
+/* ---------- Duel ---------- */
+function runDuel(){
+  const pairs=DUEL.filter(d=>ok(d[0]));const items=shuffle(pairs.flatMap(d=>d[4].map(it=>({d,txt:it[0],a:it[1]}))));
+  let i=0,good=0,bad=0,left=45,timer=null,done=false;
+  stage().innerHTML=`<div class="card duel"><div class="qhead"><span class="tag">Couples de notions confondues</span><span class="cnt" id="dsc">0 juste · 0 faux</span></div>
+  <div class="dclock"><b id="dl">45</b><span>secondes</span></div><div class="dpair" id="dp"></div><div class="dword" id="dw"></div>
+  <div class="dbtns"><button class="btn big" id="dA"></button><button class="btn big" id="dB"></button></div><div id="fb"></div></div>`;
+  say("45 secondes. Pas le temps de réfléchir, et ça tombe bien : tu n'as pas l'habitude.","smug");
+  const draw=()=>{if(i>=items.length){finish();return}const it=items[i];$("#dp").textContent=it.d[1];$("#dw").textContent=it.txt;$("#dA").textContent=it.d[2];$("#dB").textContent=it.d[3];$("#dw").className="dword"};
+  const answer=v=>{if(done)return;const it=items[i];const g=v===it.a?1:0;g?good++:bad++;stat(it.d[0],it.d[1],g);
+    $("#dw").className="dword "+(g?"ok":"ko");g?beep("ok"):beep("ko");
+    if(!g){S.log.push({tag:it.d[0],q:it.d[1]+" — « "+it.txt+" »",a:it.d[2+it.a],e:"Couple à distinguer : "+it.d[2]+" / "+it.d[3]+"."});if(bad%2===1)say(pick(["« "+it.txt+" », c'est "+it.d[2+it.a]+". Tu viens de confondre deux notions que le jury adore voir confondues. Pour mieux les sanctionner.","Faux. C'est le genre de confusion qui coûte une mention.",pick(ROAST[it.d[0]]||WRONG)]),"angry")}
+    $("#dsc").textContent=`${good} juste${good>1?"s":""} · ${bad} faux`;i++;setTimeout(draw,g?150:550)};
+  $("#dA").onclick=()=>answer(0);$("#dB").onclick=()=>answer(1);
+  const key=e=>{if(e.key==="ArrowLeft")answer(0);if(e.key==="ArrowRight")answer(1)};document.addEventListener("keydown",key);
+  const finish=()=>{if(done)return;done=true;clearInterval(timer);document.removeEventListener("keydown",key);
+    const tot=good+bad;const sc=Math.max(0,good-bad*.5)/Math.max(tot,14);addPts(sc*10,10);
+    $("#dA").disabled=$("#dB").disabled=true;
+    const c=tot<8?"Moins de 8 réponses en 45 secondes. Tu lis les consignes en braille ?":bad>good?"Plus de faux que de justes. Tu aurais dû choisir un seul bouton et appuyer dessus tout le long.":bad===0?"Zéro faute. Je ne sais pas quoi dire. Et je déteste ne pas savoir quoi dire.":"Rapide, mais pas propre. Comme une copie rendue au bout d'une heure.";
+    $("#fb").innerHTML=`<div class="corr ${sc>=.6?"ok":"ko"}"><b>${good} juste${good>1?"s":""}, ${bad} faux, en 45 secondes.</b><button class="btn" id="nq">Voir le score</button></div>`;
+    $("#nq").onclick=()=>endRound(Math.min(1,sc),c)};
+  timer=setInterval(()=>{left--;$("#dl").textContent=left;if(left<=5&&left>0)beep("tick");if(left<=0)finish()},1000);draw();
+}
+
+/* ---------- Stylo rouge ---------- */
+function runStylo(){
+  const copies=shuffle(STYLO.filter(c=>ok(c.t))).slice(0,2);let k=0;const scores=[];
+  const next=()=>{
+    if(k>=copies.length){endRound(scores.reduce((a,b)=>a+b,0)/scores.length);return}
+    const c=copies[k];const sel=new Set();
+    stage().innerHTML=`<div class="card"><div class="qhead"><span class="tag">${esc(TAGS[c.t])}</span><span class="cnt">copie ${k+1} / ${copies.length}</span></div>
+    <h3>${esc(c.q)}</h3><p class="lbl">Voici la copie d'un élève. Touche chaque phrase fausse pour la barrer. Combien y en a-t-il ? Ça, c'est ton problème.</p>
+    <div class="copy">${c.s.map((x,i)=>`<button class="sent" data-i="${i}">${esc(x[0])}</button>`).join(" ")}</div>
+    <button class="btn big" id="chk">Vérifier ma correction</button><div id="fb"></div></div>`;
+    say(pick(["Aujourd'hui, c'est toi le correcteur. Essaie d'être meilleur que l'élève. La barre n'est pas haute.","Une copie d'élève. Barre ce qui est faux. Si tu ne vois rien, c'est que tu aurais écrit la même chose.","Corrige cette copie. On verra si tu sais reconnaître une erreur quand ce n'est pas la tienne."]),"smug");
+    document.querySelectorAll(".sent").forEach(b=>b.onclick=()=>{const i=+b.dataset.i;sel.has(i)?sel.delete(i):sel.add(i);b.classList.toggle("struck",sel.has(i))});
+    $("#chk").onclick=checkLoop({count:c.s.length,errors:()=>c.s.filter((x,i)=>!!x[1]!==sel.has(i)).length,fail:"Trois corrections, toujours fausses. Tu as laissé passer les mêmes erreurs que l'élève : vous êtes jumeaux.",
+      onDone:(sc)=>{scores.push(sc);addPts(sc*c.s.length,c.s.length);stat(c.t,c.n+" (repérer les erreurs)",sc,1.5);
+        const fx=c.s.filter(x=>x[1]).map(x=>x[2]);S.styloCorr=(S.styloCorr||[]).concat(fx.map(e=>({tag:c.t,q:c.q,e})));k++;next()}});
+  };next();
+}
+
+/* ---------- verdict + plan de révision ---------- */
+function verdict(){
+  (S.styloCorr||[]).forEach(x=>S.log.push({tag:x.tag,q:"Copie à corriger : "+x.q,a:"Erreur de l'élève",e:x.e}));S.styloCorr=[];
+  const score=S.max?Math.round(S.pts/S.max*100):0;
+  const V=score<30?["PAS PRÊT","Pas prêt. Du tout. Le jour J, apporte au moins un stylo : ce sera la seule chose que tu auras préparée.","sad"]:score<50?["PRÊT À IMPROVISER","Tu comptes sur l'inspiration. L'inspiration n'a jamais calculé un BFR.","sad"]:score<70?["PRESQUE CRÉDIBLE","De loin, on croirait que tu as révisé. De près, on voit les coutures.","mid"]:score<85?["INQUIÉTANT DE COMPÉTENCE","C'est bien. Le correcteur cherche encore quoi te reprocher, et ça l'énerve.","good"]:["PRÊT. HÉLAS","Le jury est déçu : il ne pourra pas te descendre. Reste humble, une semaine, c'est long.","good"];
+  const gap=S.conf-score;
+  const DK=gap>25?`Tu t'estimais prêt à ${S.conf} %. Réalité : ${score} %. ${gap} points d'écart entre ton ego et tes connaissances : c'est le plus gros déficit de la journée, et il n'est financé par rien.`:gap<-20?`Tu t'estimais à ${S.conf} % et tu fais ${score} %. Fausse modestie ou vrai stress ? Dans les deux cas, ça ira mieux que prévu.`:`Tu t'estimais à ${S.conf} %, tu fais ${score} %. Au moins, tu te connais bien.`;
+  /* chapitres classés */
+  const tags=Object.entries(S.stats).map(([t,v])=>({t,m:v.c/v.n,n:v.n,notions:Object.entries(v.notions).sort((a,b)=>b[1].miss-a[1].miss).map(x=>x[0])}));
+  tags.forEach(x=>x.prio=(1-x.m)*(0.6+Math.min(x.n,6)/10));
+  tags.sort((a,b)=>b.prio-a.prio||a.m-b.m);
+  const lvl=m=>m<.5?["urg","Urgence"]:m<.75?["mid","À consolider"]:["good","Acquis"];
+  const untested=Object.keys(TAGS).filter(t=>ok(t)&&!S.stats[t]);
+  const weak=tags.filter(x=>x.m<.75);
+  /* plan jour par jour (J-5 à J-1) */
+  const days=["J-5","J-4","J-3","J-2","J-1"];const plan=days.map(()=>[]);
+  weak.forEach((x,i)=>plan[i%4].push(x));
+  const act=t=>t[0]==="a"?"refais 5 calculs à la main, puis rédige la phrase d'interprétation":isEco(t)?"refais la fiche notion de mémoire, puis une réponse ARC sur un document":"refais la fiche de mémoire, puis une réponse QNAC sur un cas";
+  const planHTML=plan.map((d,i)=>`<li><b>${days[i]}</b><span>${i===4?"Relance cet outil et refais le parcours complet. Objectif : battre ton score de "+score+" %.":d.length?d.map(x=>`${esc(TAGS[x.t])} : ${act(x.t)}.`).join("<br>"):"Repos relatif : relis tes fiches « Acquis » en diagonale."}</span></li>`).join("");
+  const R=S.rounds.map(id=>{const r=ROUNDS.find(x=>x.id===id),p=Math.round((S.rs[id]||0)*100);return`<div class="bar"><span>${esc(r.name)}</span><i><b style="width:${p}%" data-lvl="${p<40?"bad":p<70?"mid":"good"}"></b></i><em>${p} %</em></div>`}).join("");
+  const prio=tags.map((x,i)=>{const [c,l]=lvl(x.m);const p=Math.round(x.m*100);return`<details class="pr ${c}" ${i<3&&x.m<.75?"open":""}><summary><span class="rank">${i+1}</span><span class="pt">${esc(TAGS[x.t])}</span><span class="badge">${l} · ${p} %</span></summary>
+    ${x.notions.length?`<p class="nt"><b>Notions qui ont coincé :</b> ${x.notions.map(esc).join(" · ")}</p>`:""}<p class="nt"><b>L'essentiel à savoir par cœur :</b></p><ul>${FICHES[x.t].map(f=>`<li>${esc(f)}</li>`).join("")}</ul></details>`}).join("");
+  say(V[1],score<50?"angry":score<70?"neutral":"smug");score<50?beep("sad"):beep("fan");
+  stage().innerHTML=`<div class="card verdict"><p class="kick">Verdict pour ${esc(S.name)}</p><div class="stamp ${V[2]}">${V[0]}</div>
+  <div class="vscore"><b>${score} %</b><span>indice de préparation aux EDS</span></div><p class="dk">${esc(DK)}</p>
+  <h3>Tes épreuves</h3>${R}
+  <h3>Ton plan de révision prioritaire</h3>
+  <p class="lead">${weak.length?`Les chapitres sont classés du plus urgent au plus solide. Commence par le haut, sans négocier.`:`Rien d'urgent. Je suis aussi surpris que toi. Consolide quand même les chapitres non évalués.`}</p>
+  <div class="prio">${prio}</div>
+  ${untested.length?`<p class="nt untested"><b>Non évalués cette fois</b> (le tirage ne les a pas choisis) : ${untested.map(t=>esc(TAGS[t])).join(" · ")}. Relance l'outil pour les tester.</p>`:""}
+  <h3>Ton plan d'attaque d'ici l'épreuve</h3><ol class="plan">${planHTML}</ol>
+  ${S.log.length?`<details class="errs"><summary>Revoir mes ${S.log.length} points de correction (QCM, duel, vrai/faux, calculs, interprétations, copies)</summary>${S.log.map(l=>`<div class="err"><span class="tag">${esc(TAGS[l.tag])}</span><p>${esc(l.q)}</p><p><b>Réponse : ${esc(l.a)}</b> — ${esc(l.e)}</p></div>`).join("")}</details>`:""}
+  <div class="acts"><button class="btn big" id="again">Retenter ma chance</button><button class="btn ghost" id="copy">Copier mon plan</button><button class="btn ghost" id="print">Imprimer</button></div><p id="cpmsg" class="nt"></p></div>`;
+  $("#again").onclick=()=>show("home");
+  $("#print").onclick=()=>{try{window.print()}catch(e){$("#cpmsg").textContent="Impression bloquée ici : utilise « Copier mon plan »."}};
+  $("#copy").onclick=()=>{const txt=`Êtes-vous prêts pour les EDS ? — ${S.name}\nIndice de préparation : ${score} % (${V[0]})\n\nPRIORITÉS :\n`+tags.map((x,i)=>`${i+1}. ${TAGS[x.t]} — ${lvl(x.m)[1]} (${Math.round(x.m*100)} %)${x.notions.length?"\n   À retravailler : "+x.notions.join(", "):""}`).join("\n")+`\n\nPLAN :\n`+days.map((d,i)=>`${d} : ${i===4?"refaire le parcours complet":plan[i].map(x=>TAGS[x.t]).join(" + ")||"relire les fiches acquises"}`).join("\n");
+    navigator.clipboard.writeText(txt).then(()=>$("#cpmsg").textContent="Plan copié. Colle-le dans tes notes, et surtout : ouvre-les.").catch(()=>$("#cpmsg").textContent="Copie refusée par le navigateur. Fais une capture d'écran.")};
+}
+
+/* ---------- accueil ---------- */
+$("#conf").oninput=e=>{const v=+e.target.value;$("#confv").textContent=v+" %";$("#confc").textContent=CONF.find(c=>v<=c[0])[1]};
+document.querySelectorAll("input[name=mode]").forEach(r=>r.onchange=()=>{$("#carte").hidden=document.querySelector("input[name=mode]:checked").value!=="carte"});
+$("#carte").innerHTML=ROUNDS.map(r=>`<label class="pick"><input type="checkbox" value="${r.id}" checked><span><b>${esc(r.name)}</b>${esc(r.how)}</span></label>`).join("");
+$("#hform").onsubmit=e=>{e.preventDefault();start()};
+$("#mute").onclick=()=>{muted=!muted;$("#mute").textContent=muted?"Son coupé":"Son activé";$("#mute").setAttribute("aria-pressed",muted)};
+$("#quit").onclick=()=>{if(S.max>0&&!$("#quit").dataset.sure){$("#quit").dataset.sure=1;$("#quit").textContent="Sûr ? Abandonner, c'est déjà répondre.";setTimeout(()=>{delete $("#quit").dataset.sure;$("#quit").textContent="Abandonner"},3000);return}show("home")};
+$("#confc").textContent=CONF[2][1];
+}
+
+</script>
+</body>
+</html>
